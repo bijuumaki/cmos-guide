@@ -6,16 +6,16 @@
 <title>Chicago Style Working Guide</title>
 <meta name="claude:search" content="A single-page reference guide to Chicago style for writers and editors. A chapter rail with search sits beside a reading column covering publishing, manuscript editing, grammar, punctuation and citations, with flow strips, analogy callouts and light and dark themes. Also known as a style manual or editing handbook.">
 
+<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem("cmos-theme");if(t)r.setAttribute("data-theme",t)}catch(e){}var a=r.getAttribute("data-theme");if(a?a==="dark":matchMedia("(prefers-color-scheme:dark)").matches)r.setAttribute("data-dark","")})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Overpass:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* Plan: left chapter rail + reading column; cool paper, navy accent; flow strips for sequences; analogy and conflict callouts */
 :root{--bg:#f4f6f9;--panel:#fff;--ink:#16202c;--mute:#586577;--line:#dbe1e9;--acc:#0b3d91;--acc-soft:#e6edf9;--warn:#8a4f00;--warn-soft:#fff2d9;--new:#0b6a4d;--new-soft:#def4ea;--bk:#62399a;--bk-soft:#eee7f8;--disp:"Newsreader",Georgia,serif;--body:"Overpass",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d131a;--panel:#141c26;--ink:#e5eaf1;--mute:#97a5b6;--line:#243041;--acc:#8db6ff;--acc-soft:#18263f;--warn:#ffc46b;--warn-soft:#33270e;--new:#6fd8b0;--new-soft:#10301f;--bk:#c5a7f0;--bk-soft:#2a2040;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d131a;--panel:#141c26;--ink:#e5eaf1;--mute:#97a5b6;--line:#243041;--acc:#8db6ff;--acc-soft:#18263f;--warn:#ffc46b;--warn-soft:#33270e;--new:#6fd8b0;--new-soft:#10301f;--bk:#c5a7f0;--bk-soft:#2a2040;color-scheme:dark}
+:root[data-dark]{--bg:#0d131a;--panel:#141c26;--ink:#e5eaf1;--mute:#97a5b6;--line:#243041;--acc:#8db6ff;--acc-soft:#18263f;--warn:#ffc46b;--warn-soft:#33270e;--new:#6fd8b0;--new-soft:#10301f;--bk:#c5a7f0;--bk-soft:#2a2040;color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
 a{color:var(--acc)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -72,6 +72,10 @@ section.topic>h3{font-size:22px;margin:0 0 6px}
 .body li{margin:4px 0}
 .body h4{font:700 15px var(--body);margin:18px 0 4px;color:var(--acc)}
 .hint{background:var(--warn-soft);border-radius:8px;padding:8px 12px;max-width:72ch}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:fixed;top:8px;left:64px;z-index:60;background:var(--acc);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;transform:translateY(-200%)}
+.skip:focus{transform:none}
+[tabindex="-1"]:focus{outline:none}
 .tag{display:inline-block;font:700 11px/1 var(--body);letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:5px;vertical-align:2px;margin-right:4px}
 .tag.new{background:var(--new-soft);color:var(--new)}
 .tag.bk{background:var(--bk-soft);color:var(--bk)}
@@ -84,6 +88,7 @@ section.topic>h3{font-size:22px;margin:0 0 6px}
 .call.nw{background:var(--new-soft);border-left:3px solid var(--new)}
 .call b.l{display:block;font:700 11px var(--body);letter-spacing:.06em;text-transform:uppercase;margin-bottom:1px}
 .tw{overflow-x:auto;margin:10px 0 14px}
+.tw:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
 th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
 th{font:700 12px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);background:var(--bg)}
@@ -119,10 +124,18 @@ footer.src{margin:56px 0 0;padding-top:14px;border-top:1px solid var(--line);fon
 body.open #rail{box-shadow:0 0 30px rgba(0,0,0,.25)}
 main{padding:64px 16px 60px}
 }
+@media (max-width:900px),(pointer:coarse){
+#menu,#thm{width:44px;height:44px}
+.tools input{min-height:44px;font-size:16px}
+.toc a{padding:13px 8px}
+.toc .subs a{padding:14px 8px}
+.nav2 a{padding:12px 16px}
+}
 @media print{#rail,#menu,#bar,.nav2{display:none}.shell{display:block}.shell>main{margin-left:0!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div id="bar"></div>
 <button id="thm" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 <script>if(innerWidth>900)document.body.classList.add("open")</script>
@@ -138,7 +151,8 @@ main{padding:64px 16px 60px}
   <div id="count" aria-live="polite"></div>
   <div class="toc" id="toc"></div>
 </nav>
-<main id="main">
+<main id="main" tabindex="-1">
+<h1 class="sr">Chicago Style Working Guide</h1>
 <section class="chapter" id="start" data-part="Start here" data-title="How to use this guide">
 <header><div class="no">Start here</div><h2>How to use this guide</h2>
 <p>Read it top to bottom, or open the menu button at the top left to jump to a chapter or search.</p></header>
@@ -148,7 +162,7 @@ main{padding:64px 16px 60px}
 <p>Wherever the book disagreed with the official "What's New in the 18th Edition" list on the Chicago Manual of Style Online site, this guide follows the official list and says so in a <span class="tag chk">Check</span> note. The full list of disagreements is in the last chapter, Reconciliation notes.</p>
 <p class="hint">Paragraph numbers such as (6.67) point to the official Manual so you can look up the full rule.</p>
 <h4>Tags used on this page</h4>
-<div class="tw"><table><tr><th>Tag</th><th>Meaning</th></tr>
+<div class="tw" tabindex="0" role="region" aria-label="How this guide was built"><table><caption class="sr">How this guide was built</caption><tr><th>Tag</th><th>Meaning</th></tr>
 <tr><td><span class="tag new">New in 18</span></td><td>A change confirmed on the official 18th-edition list.</td></tr>
 <tr><td><span class="tag bk">Book</span></td><td>Advice that appears in the uploaded book. I could not match it to the official list, so treat it as practical advice and follow your publisher's specifications first.</td></tr>
 <tr><td><span class="tag chk">Check</span></td><td>The book and the official list disagree, or a claim could not be confirmed. Look it up before you apply it.</td></tr></table></div>
@@ -173,7 +187,7 @@ main{padding:64px 16px 60px}
 
 <section class="topic" id="start-new"><h3>What changed in the 18th edition</h3><div class="body">
 <p>Confirmed against the official list. Each change is explained again in its own chapter.</p>
-<div class="tw"><table><tr><th>Area</th><th>Chicago 18</th><th>Ref.</th><th>Chapter</th></tr>
+<div class="tw" tabindex="0" role="region" aria-label="What changed in the 18th edition"><table><caption class="sr">What changed in the 18th edition</caption><tr><th>Area</th><th>Chicago 18</th><th>Ref.</th><th>Chapter</th></tr>
 <tr><td>Pronouns</td><td>Singular <i>they</i> is endorsed, including for a person of unknown or unspecified gender</td><td>5.51</td><td><a href="#ch5" aria-label="Go to chapter 5">5</a></td></tr>
 <tr><td>Colons</td><td>A complete sentence after a colon starts with a capital letter</td><td>6.67</td><td><a href="#ch6" aria-label="Go to chapter 6">6</a></td></tr>
 <tr><td>Imperatives</td><td>No comma between imperative clauses joined by a conjunction</td><td>6.25</td><td><a href="#ch6" aria-label="Go to chapter 6">6</a></td></tr>
@@ -219,7 +233,7 @@ main{padding:64px 16px 60px}
 
 <section class="topic" id="ch1-book"><h3>Parts of a printed book</h3><div class="body">
 <p>A book has three sections, in this order: front matter, body, back matter.</p>
-<div class="tw"><table><tr><th>Section</th><th>Typical parts</th></tr>
+<div class="tw" tabindex="0" role="region" aria-label="Parts of a printed book"><table><caption class="sr">Parts of a printed book</caption><tr><th>Section</th><th>Typical parts</th></tr>
 <tr><td>Front matter</td><td>Half-title page, title page, copyright page (notice, edition, ISBN), dedication, acknowledgments, table of contents, foreword (written by someone else), preface (written by the author), introduction</td></tr>
 <tr><td>Body</td><td>Chapters, and sections or parts for more formal works; headings and subheadings aid reading</td></tr>
 <tr><td>Back matter</td><td>Appendixes, glossary, bibliography, index, author biography</td></tr>
@@ -229,7 +243,7 @@ main{padding:64px 16px 60px}
 
 <section class="topic" id="ch1-journal"><h3>Parts of a journal article</h3><div class="body">
 <p>Most articles follow IMRaD: Introduction, Methods, Results, Discussion. The order walks the reader from question to evidence to meaning.</p>
-<div class="tw"><table><tr><th>Part</th><th>What it does</th></tr>
+<div class="tw" tabindex="0" role="region" aria-label="Parts of a journal article"><table><caption class="sr">Parts of a journal article</caption><tr><th>Part</th><th>What it does</th></tr>
 <tr><td>Title</td><td>Descriptive but not overloaded</td></tr>
 <tr><td>Author information</td><td>Names, affiliations, corresponding author contact</td></tr>
 <tr><td>Abstract</td><td>One paragraph on purpose, method, findings and implications; the book gives 150–250 words as typical, but journals set their own limit</td></tr>
@@ -272,7 +286,7 @@ main{padding:64px 16px 60px}
 
 <section class="topic" id="ch2-prep"><h3>Preparing the manuscript</h3><div class="body">
 <div class="call cf"><b class="l"><span class="tag bk">Book</span> Format specifics</b>The settings below are the book's recommended defaults. Your publisher, instructor or journal always overrides them.</div>
-<div class="tw"><table><tr><th>Element</th><th>Default</th></tr>
+<div class="tw" tabindex="0" role="region" aria-label="Preparing the manuscript"><table><caption class="sr">Preparing the manuscript</caption><tr><th>Element</th><th>Default</th></tr>
 <tr><td>Font</td><td>A plain readable face (Times New Roman, Arial or Calibri) at 12 point, used throughout</td></tr>
 <tr><td>Margins and spacing</td><td>One inch on every side; double-space everything including block quotations and notes</td></tr>
 <tr><td>Alignment and indent</td><td>Left-aligned, ragged right; first line of each paragraph indented half an inch with the tab key or paragraph setting, never spaces</td></tr>
@@ -332,7 +346,7 @@ main{padding:64px 16px 60px}
 </div></section>
 
 <section class="topic" id="ch2-author"><h3>Author–editor relations</h3><div class="body">
-<div class="tw"><table><tr><th>Principle</th><th>In practice</th></tr>
+<div class="tw" tabindex="0" role="region" aria-label="Author–editor relations"><table><caption class="sr">Author–editor relations</caption><tr><th>Principle</th><th>In practice</th></tr>
 <tr><td>Clear communication</td><td>Authors state expectations and stay open to criticism. Editors explain why they change things</td></tr>
 <tr><td>Respect for voice</td><td>Edit for clarity and consistency, not for your own taste</td></tr>
 <tr><td>Flexibility</td><td>Negotiate changes; many problems have more than one good fix</td></tr>
@@ -357,7 +371,7 @@ main{padding:64px 16px 60px}
 </div></section>
 
 <section class="topic" id="ch3-tables"><h3>Building a table</h3><div class="body">
-<div class="tw"><table><tr><th>Part</th><th>Rule</th></tr>
+<div class="tw" tabindex="0" role="region" aria-label="Building a table"><table><caption class="sr">Building a table</caption><tr><th>Part</th><th>Rule</th></tr>
 <tr><td>Number and title</td><td>Above the table. Number first, then a short descriptive title: <i>Table 1. Demographic breakdown of survey respondents</i></td></tr>
 <tr><td>Column heads</td><td>Brief, with units of measurement in the head, not repeated in every cell</td></tr>
 <tr><td>Alignment</td><td>Numbers line up on the decimal point or flush right; text flush left</td></tr>
@@ -419,7 +433,7 @@ main{padding:64px 16px 60px}
 
 <section class="topic" id="ch4-fair"><h3>Fair use and when to ask permission</h3><div class="body">
 <p>Ask permission before using anything not yours that is still protected. Exceptions are public-domain works and fair use.</p>
-<div class="tw"><table><tr><th>Fair-use factor</th><th>Question to ask</th></tr>
+<div class="tw" tabindex="0" role="region" aria-label="Fair use and when to ask permission"><table><caption class="sr">Fair use and when to ask permission</caption><tr><th>Fair-use factor</th><th>Question to ask</th></tr>
 <tr><td>Purpose and character</td><td>Teaching, research, scholarship, criticism, news? Commercial or not?</td></tr>
 <tr><td>Nature of the work</td><td>Factual or creative? Published or unpublished?</td></tr>
 <tr><td>Amount used</td><td>How much, and was it the heart of the work?</td></tr>
@@ -446,7 +460,7 @@ main{padding:64px 16px 60px}
 </div></section>
 
 <section class="topic" id="ch4-intl"><h3>International copyright</h3><div class="body">
-<div class="tw"><table><tr><th>Agreement</th><th>What it does</th></tr>
+<div class="tw" tabindex="0" role="region" aria-label="International copyright"><table><caption class="sr">International copyright</caption><tr><th>Agreement</th><th>What it does</th></tr>
 <tr><td>Berne Convention</td><td>Member countries honor each other's authors; protection arises automatically without formalities</td></tr>
 <tr><td>Universal Copyright Convention (1952)</td><td>An earlier framework allowing a notice requirement; mostly superseded for Berne members</td></tr>
 <tr><td>TRIPS Agreement (1995)</td><td>World Trade Organization rules; builds on Berne and adds enforcement procedures</td></tr>
@@ -463,7 +477,7 @@ main{padding:64px 16px 60px}
 <p>The parts of speech, sentence structure, agreement, verb forms and the usage questions that come up most often.</p></header>
 
 <section class="topic" id="ch5-parts"><h3>Parts of speech at a glance</h3><div class="body">
-<div class="tw"><table><tr><th>Part</th><th>Job</th><th>Example</th></tr>
+<div class="tw" tabindex="0" role="region" aria-label="Parts of speech at a glance"><table><caption class="sr">Parts of speech at a glance</caption><tr><th>Part</th><th>Job</th><th>Example</th></tr>
 <tr><td>Noun</td><td>Names a person, place, thing or idea</td><td>teacher, Manila, honesty</td></tr>
 <tr><td>Pronoun</td><td>Replaces a noun</td><td>they, who, itself</td></tr>
 <tr><td>Verb</td><td>Action, event or state</td><td>writes, was, seems</td></tr>
@@ -519,7 +533,7 @@ main{padding:64px 16px 60px}
 </div></section>
 
 <section class="topic" id="ch5-usage"><h3>Common usage questions and 18th-edition shifts</h3><div class="body">
-<div class="tw"><table><tr><th>Issue</th><th>Guidance</th><th>Status</th></tr>
+<div class="tw" tabindex="0" role="region" aria-label="Common usage questions and 18th-edition shifts"><table><caption class="sr">Common usage questions and 18th-edition shifts</caption><tr><th>Issue</th><th>Guidance</th><th>Status</th></tr>
 <tr><td>Singular <i>they</i></td><td>Endorsed (5.51); use the person's pronouns</td><td><span class="tag new">New in 18</span></td></tr>
 <tr><td><i>and/or</i></td><td>Avoid when one word will do: <i>cats or dogs</i> or <i>cats, dogs, or both</i></td><td>Long-standing advice</td></tr>
 <tr><td>Adverbs ending in <i>-ly</i></td><td>No hyphen in <i>highly regarded scientist</i>; the adverb clearly modifies the next word</td><td>Long-standing</td></tr>
@@ -588,7 +602,7 @@ main{padding:64px 16px 60px}
 </div></section>
 
 <section class="topic" id="ch6-dashes"><h3>Hyphens and dashes</h3><div class="body">
-<div class="tw"><table><tr><th>Mark</th><th>Use</th><th>Example</th></tr>
+<div class="tw" tabindex="0" role="region" aria-label="Hyphens and dashes"><table><caption class="sr">Hyphens and dashes</caption><tr><th>Mark</th><th>Use</th><th>Example</th></tr>
 <tr><td>Hyphen ( - )</td><td>Join compound modifiers before a noun, certain prefixes, fractions, spelled-out numbers 21–99</td><td>well-known writer, twenty-five</td></tr>
 <tr><td>En dash ( – )</td><td>Ranges; "to"; connect a pair of words in a compound; join an open compound</td><td>1998–2002; New York–London flight; post–World War II</td></tr>
 <tr><td>Em dash ( — )</td><td>Break in thought, interruption, or set off a parenthetical; no spaces around it</td><td>The decision—unexpected by many—stood.</td></tr></table></div>
@@ -735,7 +749,7 @@ main{padding:64px 16px 60px}
 <li><b>Five letters or more</b>Capitalize: <i>Through</i>, <i>Between</i>, <i>Without</i></li>
 <li class="end"><b>Four letters or fewer; articles; conjunctions</b>Lowercase: <i>in</i>, <i>to</i>, <i>and</i>, <i>the</i></li></ol>
 <div class="call nw"><b class="l"><span class="tag new">New in 18</span> 8.159–8.160</b>Chicago's "headline style" is now called <b>title case</b>, and sentence-style capitalization is <b>sentence case</b>. Prepositions of five or more letters are capitalized. Prepositions used as adverbs or adjectives (<i>Breaking Down the Process</i>, <i>Up in the Air</i>) are capitalized regardless of length.</div>
-<div class="tw"><table><tr><th>Type of work</th><th>Format</th><th>Example</th></tr>
+<div class="tw" tabindex="0" role="region" aria-label="Titles of works: capitalization and formatting"><table><caption class="sr">Titles of works: capitalization and formatting</caption><tr><th>Type of work</th><th>Format</th><th>Example</th></tr>
 <tr><td>Books, journals, newspapers, films, albums, plays, long poems</td><td>Italics</td><td><i>The Great Gatsby</i>; <i>The Journal of Modern History</i></td></tr>
 <tr><td>Articles, chapters, short stories, poems, songs, episodes</td><td>Roman in quotation marks</td><td>"The Road Not Taken"; "Bohemian Rhapsody"</td></tr>
 <tr><td>Blogs and websites</td><td>Site name in roman, no quotation marks; individual posts in quotes</td><td>Smithsonian Magazine online</td></tr>
@@ -784,7 +798,7 @@ main{padding:64px 16px 60px}
 </div></section>
 
 <section class="topic" id="ch9-money"><h3>Money, percentages, decimals</h3><div class="body">
-<div class="tw"><table><tr><th>Topic</th><th>Rule</th><th>Example</th></tr>
+<div class="tw" tabindex="0" role="region" aria-label="Money, percentages, decimals"><table><caption class="sr">Money, percentages, decimals</caption><tr><th>Topic</th><th>Rule</th><th>Example</th></tr>
 <tr><td>Dollar amounts</td><td>Symbol with numerals; whole amounts omit .00; spell out when the amount is spelled-out number in running text</td><td>$25; twenty dollars</td></tr>
 <tr><td>Cents and pence</td><td>Include decimal for fractional amounts</td><td>$10.50; €99.99</td></tr>
 <tr><td>Other currencies</td><td>Symbol, or three-letter code with a space</td><td>£50; USD 50; CAD 30</td></tr>
@@ -814,7 +828,7 @@ main{padding:64px 16px 60px}
 </div></section>
 
 <section class="topic" id="ch10-acronyms"><h3>Acronyms, initialisms and a/an</h3><div class="body">
-<div class="tw"><table><tr><th>Type</th><th>How it is said</th><th>Example</th></tr>
+<div class="tw" tabindex="0" role="region" aria-label="Acronyms, initialisms and a/an"><table><caption class="sr">Acronyms, initialisms and a/an</caption><tr><th>Type</th><th>How it is said</th><th>Example</th></tr>
 <tr><td>Acronym</td><td>As a word</td><td>NASA, UNESCO</td></tr>
 <tr><td>Initialism</td><td>Letter by letter</td><td>FBI, BBC</td></tr></table></div>
 <ul>
@@ -959,7 +973,7 @@ main{padding:64px 16px 60px}
 <li><b>Humanities, history, arts, literature</b>Notes and bibliography</li>
 <li><b>Social, natural and physical sciences</b>Author-date</li>
 <li class="end"><b>Publisher or instructor says otherwise</b>Follow them</li></ol>
-<div class="tw"><table><tr><th></th><th>Notes and bibliography</th><th>Author-date</th></tr>
+<div class="tw" tabindex="0" role="region" aria-label="The two systems"><table><caption class="sr">The two systems</caption><tr><th></th><th>Notes and bibliography</th><th>Author-date</th></tr>
 <tr><td>In the text</td><td>Superscript number</td><td>(Author year, page)</td></tr>
 <tr><td>Where details go</td><td>Footnote or endnote</td><td>Reference list</td></tr>
 <tr><td>End list</td><td>Bibliography</td><td>References</td></tr>
@@ -1007,7 +1021,7 @@ main{padding:64px 16px 60px}
 <p>Patterns for books, journal articles, unpublished material and AI, in both systems. Sources are invented.</p></header>
 
 <section class="topic" id="ch14-books"><h3>Books</h3><div class="body">
-<div class="tw"><table><tr><th>Element</th><th>Pattern</th></tr>
+<div class="tw" tabindex="0" role="region" aria-label="Books"><table><caption class="sr">Books</caption><tr><th>Element</th><th>Pattern</th></tr>
 <tr><td>Note (first)</td><td>1. Jordan Reyes, <i>The Tide Ledger</i> (Cebu City: Harbor Press, 2019), 45.</td></tr>
 <tr><td>Note (short)</td><td>2. Reyes, <i>Tide Ledger</i>, 61.</td></tr>
 <tr><td>Bibliography</td><td>Reyes, Jordan. <i>The Tide Ledger</i>. Cebu City: Harbor Press, 2019.</td></tr>
@@ -1020,7 +1034,7 @@ main{padding:64px 16px 60px}
 </div></section>
 
 <section class="topic" id="ch14-journal"><h3>Journal articles</h3><div class="body">
-<div class="tw"><table><tr><th>Element</th><th>Pattern</th></tr>
+<div class="tw" tabindex="0" role="region" aria-label="Journal articles"><table><caption class="sr">Journal articles</caption><tr><th>Element</th><th>Pattern</th></tr>
 <tr><td>Note</td><td>3. Amara Cole, "Seagrass Grazing Rates," <i>Journal of Coastal Studies</i> 14, no. 2 (2022): 113.</td></tr>
 <tr><td>Bibliography</td><td>Cole, Amara. "Seagrass Grazing Rates." <i>Journal of Coastal Studies</i> 14, no. 2 (2022): 101–18. https://doi.org/10.0000/example.</td></tr>
 <tr><td>Author-date text</td><td>(Cole 2022, 113)</td></tr>
@@ -1040,7 +1054,7 @@ main{padding:64px 16px 60px}
 
 <section class="topic" id="ch14-ai"><h3>Citing AI-generated content</h3><div class="body">
 <div class="call nw"><b class="l"><span class="tag new">New in 18</span> 14.112</b>Do not list an AI tool as an author. Cite it in the text or a note, naming the tool, the developer, the date, and what you asked or generated. Keep it out of the bibliography unless your publisher asks otherwise.</div>
-<div class="tw"><table><tr><th>Element</th><th>Pattern</th></tr>
+<div class="tw" tabindex="0" role="region" aria-label="Citing AI-generated content"><table><caption class="sr">Citing AI-generated content</caption><tr><th>Element</th><th>Pattern</th></tr>
 <tr><td>Note</td><td>4. Text generated by ChatGPT, OpenAI, March 7, 2025, https://chat.openai.com/.</td></tr>
 <tr><td>In text</td><td>The summary below was drafted with ChatGPT (OpenAI, March 7, 2025) and checked against the source.</td></tr></table></div>
 <ul>
@@ -1145,7 +1159,7 @@ main{padding:64px 16px 60px}
 
 <section class="topic" id="app-recon"><h3>Reconciliation notes</h3><div class="body">
 <p>Where the uploaded book, the official 18th-edition list and my earlier 13-section Doc differ, this page follows the official list. The earlier Doc remains available as a shorter, topic-ordered companion; this page replaces it as the main reference and keeps its checklist.</p>
-<div class="tw"><table><tr><th>Point</th><th>Book says</th><th>This guide follows</th></tr>
+<div class="tw" tabindex="0" role="region" aria-label="Reconciliation notes"><table><caption class="sr">Reconciliation notes</caption><tr><th>Point</th><th>Book says</th><th>This guide follows</th></tr>
 <tr><td>Capital after a colon</td><td>Only when more than one sentence follows</td><td>Official 6.67: capital when a complete sentence follows</td></tr>
 <tr><td>Block quotation length</td><td>More than five lines</td><td>About 100 words or at least five lines</td></tr>
 <tr><td>Copyright cutoff</td><td>Works after 1923 protected</td><td>Check the current date; it moves each January 1</td></tr>
@@ -1219,6 +1233,8 @@ function go(hash,smooth){
   var el=document.getElementById(id);if(!el)return;
   var own=el.closest("section.chapter");if(own)showPart(own.getAttribute("data-part"));
   el.scrollIntoView({behavior:smooth?"smooth":"auto",block:"start"});
+  if(!el.hasAttribute("tabindex"))el.setAttribute("tabindex","-1");
+  el.focus({preventScroll:true});
   if(narrow())setNav(false);
 }
 toc.addEventListener("click",function(e){var a=e.target.closest("a");if(a){e.preventDefault();history.replaceState(null,"",a.getAttribute("href"));go(a.getAttribute("href"),true)}});
