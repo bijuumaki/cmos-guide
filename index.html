@@ -141,13 +141,6 @@ main{padding:22px 16px 90px}
   <div class="toc" id="toc"></div>
 </nav>
 <main id="main">
-<div class="hero">
-  <div class="eyebrow">The Chicago Manual of Style, 18th edition</div>
-  <h1>Chicago Style Working Guide</h1>
-  <p>The salient rules from each chapter, in the book's order, with the official 18th-edition changes folded in and every disagreement between sources flagged.</p>
-  <div class="chips"><span class="chip">3 parts</span><span class="chip">14 chapters</span><span class="chip">Glossary</span><span class="chip">Notes-bibliography and author-date</span><span class="chip">Built from your uploaded PDF</span></div>
-</div>
-
 <section class="chapter" id="start" data-part="Start here" data-title="How to use this guide">
 <header><div class="no">Start here</div><h2>How to use this guide</h2>
 <p>Read it top to bottom, jump to a chapter from the rail, or search. Every topic folds open and shut.</p></header>
@@ -1219,7 +1212,7 @@ var curPart=null,hero=$(".hero");
 function showPart(part){
   if(part===curPart)return;curPart=part;
   chapters.forEach(function(c){c.classList.toggle("off",c.getAttribute("data-part")!==part)});
-  hero.classList.toggle("off",part!==chapters[0].getAttribute("data-part"));
+  hero&&hero.classList.toggle("off",part!==chapters[0].getAttribute("data-part"));
 }
 showPart(chapters[0].getAttribute("data-part"));
 /* open target on hash */
