@@ -96,7 +96,7 @@ code,.ex{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
 .ex{display:block;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;max-width:74ch;white-space:pre-wrap;line-height:1.5}
 .ex.ok::before{content:"Do  ";font-weight:700;color:var(--new)}
 .ex.no::before{content:"Avoid  ";font-weight:700;color:var(--warn)}
-ol.flow{list-style:none;display:block;padding:4px 0 0;margin:12px 0 16px;max-width:560px;counter-reset:s}
+ol.flow{list-style:none;display:block;padding:14px 18px 4px;margin:14px auto 18px;max-width:560px;counter-reset:s;background:var(--bg);border:1px solid var(--line);border-radius:14px}
 ol.flow>li{counter-increment:s;position:relative;padding:2px 0 18px 46px;min-height:30px;font-size:15px;line-height:1.4;margin:0;text-align:left}
 ol.flow>li::before{content:counter(s);position:absolute;top:0;left:0;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--panel);font:700 13px/28px var(--body);text-align:center;z-index:1}
 ol.flow>li:not(:last-child)::after{content:"";position:absolute;top:32px;bottom:4px;left:13px;width:2px;background:repeating-linear-gradient(180deg,var(--mute) 0 5px,transparent 5px 9px)}
@@ -105,17 +105,20 @@ ol.flow>li.dec b{color:var(--warn)}
 ol.flow>li.end::before{content:"\2713";background:var(--new);font-size:15px}
 ol.flow b{display:block;font-size:15.5px;margin-bottom:1px;color:var(--ink)}
 .flowcap{font-size:13px;color:var(--mute);margin:-6px 0 12px}
-.nav2{display:flex;justify-content:space-between;gap:10px;margin:18px 0 0;flex-wrap:wrap}
-.nav2 a{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 14px;text-decoration:none;font-weight:600;font-size:15px}
-.nav2 a:hover{border-color:var(--acc)}
+.nav2{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin:36px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.nav2 a{display:flex;flex-direction:column;gap:2px;min-height:44px;max-width:46%;padding:6px 0;text-decoration:none;color:var(--ink);line-height:1.3}
+.nav2 a.nx{margin-left:auto;text-align:right}
+.nav2 .dir{font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.nav2 .ttl{font-size:15px}
+.nav2 a:hover .ttl{text-decoration:underline}
 .gloss{margin:8px 0;max-width:74ch}
 .gloss dt{font-weight:700;margin-top:12px;font-family:var(--disp);font-size:18px}
 .gloss dd{margin:2px 0 0}
 .jumplist{columns:2 260px;column-gap:32px;padding-left:20px;margin:12px 0}
 .jumplist li{margin:5px 0;break-inside:avoid}
 .jumplist span{font-size:14px;color:var(--mute)}
-body:not(.searching) .chapter.off,body:not(.searching) .hero.off{display:none}
-@media print{.chapter.off,.hero.off{display:block!important}}
+body:not(.searching) .chapter.off{display:none}
+@media print{.chapter.off{display:block!important}}
 .src2{margin:4px 0 0;font-size:clamp(11px,1.4vw,13px);color:var(--mute);opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #empty{display:none;padding:30px;text-align:center;color:var(--mute)}
 footer.src{margin:56px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:clamp(11px,1.4vw,13px);color:var(--mute);opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -129,7 +132,6 @@ main{padding:64px 16px 60px}
 .tools input{min-height:44px;font-size:16px}
 .toc a{padding:13px 8px}
 .toc .subs a{padding:14px 8px}
-.nav2 a{padding:12px 16px}
 }
 @media print{#rail,#menu,#bar,.nav2{display:none}.shell{display:block}.shell>main{margin-left:0!important}}
 </style>
@@ -204,6 +206,7 @@ main{padding:64px 16px 60px}
 <tr><td>AI</td><td>New guidance for citing AI-generated content</td><td>14.112</td><td><a href="#ch14" aria-label="Go to chapter 14">14</a></td></tr>
 <tr><td>Author-date</td><td>In-text citations name up to two authors, then <i>et al.</i></td><td>13.23</td><td><a href="#ch13" aria-label="Go to chapter 13">13</a></td></tr></table></div>
 </div></section>
+<div class="nav2" data-nav="start"></div>
 </section>
 
 <section class="chapter" id="ch1" data-part="Part I · Publishing and Editing" data-title="1 · Books and Journals">
@@ -1075,6 +1078,7 @@ main{padding:64px 16px 60px}
 <li>Style changes. Check the Chicago Manual of Style Online when a rule matters, because an edition can be updated between printings.</li></ul>
 <div class="call an"><b class="l">Analogy</b>The Manual is a road atlas. It cannot drive for you, but it tells you which roads are real so everyone in the car ends up at the same address.</div>
 </div></section>
+<div class="nav2" data-nav="concl"></div>
 </section>
 
 <section class="chapter" id="glossary" data-part="Close" data-title="Glossary">
@@ -1179,6 +1183,7 @@ main{padding:64px 16px 60px}
 <li><a href="https://news.uchicago.edu/story/5-changes-you-need-know-new-chicago-manual-style" target="_blank" rel="noopener">5 changes you need to know in the new Chicago Manual of Style</a>, UChicago News.</li></ul>
 <p>Paragraph numbers are the official Manual's. Citation examples are invented.</p>
 </div></section>
+<div class="nav2" data-nav="app"></div>
 </section>
 
 <footer class="src">Chicago Style Working Guide · built from the uploaded book and the official 18th-edition change list · Not affiliated with the University of Chicago Press</footer>
@@ -1215,26 +1220,28 @@ chapters.forEach(function(ch){
 $$(".nav2").forEach(function(n){
   var id=n.getAttribute("data-nav"),i=chapters.findIndex(function(c){return c.id===id});
   var h="";
-  if(i>0)h+='<a href="#'+chapters[i-1].id+'">← '+chapters[i-1].getAttribute("data-title")+'</a>';else h+="<span></span>";
-  if(i<chapters.length-1){var nx=chapters[i+1],np=nx.getAttribute("data-part")!==chapters[i].getAttribute("data-part");h+='<a href="#'+nx.id+'">'+(np?"Next part: ":"")+nx.getAttribute("data-title")+' →</a>'}
+  if(i>0)h+='<a class="pv" href="#'+chapters[i-1].id+'"><span class="dir">← Previous</span><span class="ttl">'+chapters[i-1].getAttribute("data-title")+'</span></a>';
+  if(i<chapters.length-1){var nx=chapters[i+1],np=nx.getAttribute("data-part")!==chapters[i].getAttribute("data-part");h+='<a class="nx" href="#'+nx.id+'"><span class="dir">'+(np?"Next part":"Next")+' →</span><span class="ttl">'+nx.getAttribute("data-title")+'</span></a>'}
   n.innerHTML=h;
 });
-/* one part at a time */
-var curPart=null,hero=$(".hero");
-function showPart(part){
-  if(part===curPart)return;curPart=part;
-  chapters.forEach(function(c){c.classList.toggle("off",c.getAttribute("data-part")!==part)});
-  hero&&hero.classList.toggle("off",part!==chapters[0].getAttribute("data-part"));
+/* one chapter per page: the end of a chapter is the end of the page */
+var curCh=null;
+function showChapter(ch){
+  if(ch===curCh)return;curCh=ch;
+  chapters.forEach(function(c){c.classList.toggle("off",c!==ch)});
+  return true;
 }
-showPart(chapters[0].getAttribute("data-part"));
+showChapter(chapters[0]);
 /* open target on hash */
 function go(hash,smooth){
   var id=decodeURIComponent((hash||"").replace("#",""));if(!id)return;
   var el=document.getElementById(id);if(!el)return;
-  var own=el.closest("section.chapter");if(own)showPart(own.getAttribute("data-part"));
-  el.scrollIntoView({behavior:smooth?"smooth":"auto",block:"start"});
+  var own=el.closest("section.chapter"),changed=own?showChapter(own):false;
+  if(changed)window.scrollTo({top:0,behavior:"instant"});
+  if(!(changed&&el===own))el.scrollIntoView({behavior:smooth&&!changed?"smooth":"instant",block:"start"});
   if(!el.hasAttribute("tabindex"))el.setAttribute("tabindex","-1");
   el.focus({preventScroll:true});
+  spy();
   if(narrow())setNav(false);
 }
 toc.addEventListener("click",function(e){var a=e.target.closest("a");if(a){e.preventDefault();history.replaceState(null,"",a.getAttribute("href"));go(a.getAttribute("href"),true)}});
@@ -1246,6 +1253,7 @@ function narrow(){return matchMedia("(max-width:900px)").matches}
 function setNav(o){document.body.classList.toggle("open",o);$("#menu").setAttribute("aria-expanded",o?"true":"false")}
 setNav(document.body.classList.contains("open"));
 $("#menu").onclick=function(){setNav(!document.body.classList.contains("open"))};
+$("#main").addEventListener("click",function(){if(document.body.classList.contains("open"))setNav(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.body.classList.contains("open")&&narrow()&&document.activeElement!==q)setNav(false)});
 /* search */
 var text=topics.map(function(d){return d.textContent.toLowerCase()});
