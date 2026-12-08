@@ -38,7 +38,8 @@ h1,h2,h3,h4{font-family:var(--disp);text-wrap:balance;line-height:1.2;margin:0}
 .toc .subs a.active{color:var(--acc);background:none;font-weight:600}
 .toc .hide{display:none}
 #menu{display:none}
-#thm{position:fixed;top:12px;right:14px;z-index:45;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+#thm{position:fixed;top:12px;right:14px;z-index:45;width:40px;height:40px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+@supports (corner-shape:squircle){#thm{corner-shape:squircle;border-radius:20px}}
 #thm:hover{border-color:var(--acc);color:var(--acc)}
 #thm .i-sun{display:none}
 :root[data-dark] #thm .i-moon{display:none}
