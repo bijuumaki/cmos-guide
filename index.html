@@ -101,6 +101,13 @@ ol.flow b{display:block;font-size:15.5px;margin-bottom:1px;color:var(--ink)}
 .gloss{margin:8px 0;max-width:var(--measure)}
 .gloss dt{font-weight:700;margin-top:12px;font-family:var(--disp);font-size:18px}
 .gloss dd{margin:2px 0 0}
+.az{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:0 2px;padding:6px 56px 6px 0;margin:0 0 6px;background:var(--bg);border-bottom:1px solid var(--line)}
+.az a,.az span{min-width:30px;min-height:36px;display:grid;place-items:center;font-weight:700;font-size:16px}
+.az a{color:var(--acc);text-decoration:none;border-radius:8px}
+.az a:hover{text-decoration:underline}
+.az span{color:var(--mute);opacity:.4}
+.body h4.glh{font:700 22px var(--disp);color:var(--ink);margin:22px 0 0;scroll-margin-top:70px}
+@media (max-width:1200px){.az{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.az a,.az span{flex:0 0 auto}}
 .jumplist{columns:2 260px;column-gap:32px;padding-left:20px;margin:12px 0}
 .jumplist li{margin:5px 0;break-inside:avoid}
 .jumplist span{font-size:14px;color:var(--mute)}
@@ -1376,6 +1383,24 @@ window.addEventListener("resize",spy);spy();
 /* checklist */
 var KEY="cmos-chk";var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 $$("#chk input").forEach(function(c){c.checked=!!saved[c.getAttribute("data-k")];c.addEventListener("change",function(){saved[c.getAttribute("data-k")]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}})});
+/* glossary A to Z */
+var gl=$(".gloss");
+if(gl){
+  var kids=[].slice.call(gl.children),groups={};
+  for(var gi=0;gi<kids.length;gi+=2){var gL=kids[gi].textContent.trim().charAt(0).toUpperCase();(groups[gL]=groups[gL]||[]).push(kids[gi],kids[gi+1])}
+  var azNav=document.createElement("nav");azNav.className="az";azNav.setAttribute("aria-label","Glossary letters");
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(function(L){
+    if(groups[L]){var a=document.createElement("a");a.href="#g-letter-"+L.toLowerCase();a.textContent=L;azNav.appendChild(a)}
+    else{var sp=document.createElement("span");sp.textContent=L;sp.setAttribute("aria-hidden","true");azNav.appendChild(sp)}
+  });
+  var host=gl.parentNode;host.insertBefore(azNav,gl);
+  Object.keys(groups).sort().forEach(function(L){
+    var h=document.createElement("h4");h.className="glh";h.id="g-letter-"+L.toLowerCase();h.textContent=L;
+    var d=document.createElement("dl");d.className="gloss";groups[L].forEach(function(n){if(n)d.appendChild(n)});
+    host.insertBefore(h,gl);host.insertBefore(d,gl);
+  });
+  gl.remove();
+}
 })();
 </script>
 </body>
