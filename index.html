@@ -18,7 +18,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
 a{color:var(--acc)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 h1,h2,h3,h4{font-family:var(--disp);text-wrap:balance;line-height:1.2;margin:0}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){#rail,#menu,.skip{transition:none!important}}
 #bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc);z-index:50}
 .shell{display:grid;grid-template-columns:310px minmax(0,1fr);min-height:100vh}
 #rail{position:sticky;top:0;height:100vh;overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:16px 14px 40px}
@@ -26,10 +26,8 @@ h1,h2,h3,h4{font-family:var(--disp);text-wrap:balance;line-height:1.2;margin:0}
 #rail .brand small{display:block;font:400 13px var(--body);color:var(--mute);margin-top:2px}
 .tools{display:flex;gap:6px;margin:0 0 10px}
 .tools input{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px}
-.btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:7px 10px;font:600 13px var(--body);cursor:pointer}
-.btn:hover{border-color:var(--acc)}
 #count{font-size:13px;color:var(--mute);margin:0 4px 8px;min-height:18px}
-.toc .part{font:700 11px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:16px 4px 4px}
+.toc .part{font:700 12px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:16px 4px 4px}
 .toc a{display:block;text-decoration:none;color:var(--ink);padding:5px 8px;border-radius:6px;font-size:15px;line-height:1.35}
 .toc a:hover{background:var(--acc-soft)}
 .toc a.ch{font-weight:600}
@@ -52,20 +50,21 @@ main{padding:28px 40px 80px;max-width:1000px;width:100%}
 .hero p{max-width:66ch;color:var(--mute);margin:0 0 8px;font-size:18px}
 .chapter{margin:36px 0 0}
 .chapter>header{border-top:3px solid var(--acc);padding-top:14px;margin-bottom:10px}
-.chapter>header .no{font:700 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
-.chapter>header h2{font-size:clamp(26px,3.6vw,36px);margin-top:4px}
+.chapter>header .no{font:700 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-top:8px}
+.chapter>header h2{font-size:clamp(26px,3.6vw,36px)}
 .chapter>header p{color:var(--mute);margin:8px 0 0;max-width:68ch}
-details.topic{margin:34px 0 0}
-details.topic>summary{cursor:default;list-style:none;padding:0 0 6px;display:block;pointer-events:none}
-details.topic>summary::-webkit-details-marker{display:none}
-details.topic>summary h3{font-size:21px}
+.skip{position:fixed;left:12px;top:-60px;z-index:60;background:var(--acc);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none;transition:top .15s}
+.skip:focus{top:12px}
+#main:focus{outline:none}
+.topic{margin:34px 0 0}
+.topic>h3{font-size:21px;padding:0 0 6px}
 .body{padding:0 0 4px}
 .body>*:first-child{margin-top:0}
 .body p{margin:10px 0;max-width:72ch}
 .body ul,.body ol{margin:8px 0 12px;padding-left:22px;max-width:74ch}
 .body li{margin:4px 0}
 .body h4{font:700 15px var(--body);margin:18px 0 4px;color:var(--acc)}
-.tag{display:inline-block;font:700 11px/1 var(--body);letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:5px;vertical-align:2px;margin-right:4px}
+.tag{display:inline-block;font:700 12px/1 var(--body);letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:5px;vertical-align:2px;margin-right:4px}
 .tag.new{background:var(--new-soft);color:var(--new)}
 .tag.bk{background:var(--bk-soft);color:var(--bk)}
 .tagtbl td:first-child,.tagtbl th:first-child{width:1%;white-space:nowrap;padding-right:28px}
@@ -108,16 +107,20 @@ body:not(.searching) .chapter.off,body:not(.searching) .hero.off{display:none}
 footer.src{margin:56px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:clamp(11px,1.4vw,13px);color:var(--mute);opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:900px){
 .shell{display:block}
-#rail{position:fixed;inset:0 auto 0 0;width:min(86vw,330px);transform:translateX(-102%);transition:transform .2s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.25)}
-body.open #rail{transform:none}
-#menu{display:inline-block;position:fixed;left:0;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;z-index:45;background:var(--acc);color:var(--bg);border:0;border-radius:0 12px 12px 0;padding:18px 8px;font:700 14px var(--body);letter-spacing:.04em;box-shadow:3px 0 14px rgba(0,0,0,.3);transition:left .2s}
+#rail{position:fixed;inset:0 auto 0 0;width:min(86vw,330px);transform:translateX(-102%);visibility:hidden;transition:transform .2s,visibility 0s .2s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.25)}
+body.open #rail{transform:none;visibility:visible;transition:transform .2s}
+#menu{display:inline-block;position:fixed;left:0;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;z-index:45;background:var(--acc);color:var(--bg);border:0;border-radius:0 12px 12px 0;padding:18px 12px;font:700 14px var(--body);letter-spacing:.04em;box-shadow:3px 0 14px rgba(0,0,0,.3);transition:left .2s}
 body.open #menu{left:min(86vw,330px)}
-main{padding:22px 16px 90px 38px}
+main{padding:22px 16px 90px 48px}
+.toc .subs a{padding-top:10px;padding-bottom:10px}
+.jumplist li{margin:0}
+.jumplist a{display:inline-block;padding:10px 0}
 }
-@media print{#rail,#menu,#bar,.nav2{display:none}.shell{display:block}details.topic>.body{display:block}}
+@media print{#rail,#menu,#bar,.nav2{display:none}.shell{display:block}.topic>.body{display:block}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div id="bar"></div>
 <button id="thm" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 <button id="menu" type="button" aria-controls="rail" aria-expanded="false">Chapters</button>
@@ -130,7 +133,7 @@ main{padding:22px 16px 90px 38px}
   <div id="count" aria-live="polite"></div>
   <div class="toc" id="toc"></div>
 </nav>
-<main id="main">
+<main id="main" tabindex="-1">
 <div class="hero">
   <div class="eyebrow">The Chicago Manual of Style, 18th edition</div>
   <h1>Chicago Style Working Guide</h1>
@@ -138,10 +141,10 @@ main{padding:22px 16px 90px 38px}
 </div>
 
 <section class="chapter" id="start" data-part="Start here" data-title="How to use this guide">
-<header><div class="no">Start here</div><h2>How to use this guide</h2>
+<header><h2>How to use this guide</h2><div class="no">Start here</div>
 <p>Read it one chapter at a time, jump to a chapter from the rail, or search. Each chapter ends the page; use the links at the bottom to move to the next or previous chapter.</p></header>
 
-<details class="topic" id="start-how" open><summary><h3>How this guide was built</h3></summary><div class="body">
+<div class="topic" id="start-how"><h3>How this guide was built</h3><div class="body">
 <p>The chapter order follows the uploaded book, <i>The Chicago Manual of Style 18th Edition 2025</i> by Elliot Spencer. Its copyright page says it is independently published and not affiliated with the University of Chicago Press, so I treated it as a study aid and not as the rulebook.</p>
 <p>Wherever the book disagreed with the official "What's New in the 18th Edition" list on the Chicago Manual of Style Online site, this guide follows the official list and says so in a <span class="tag chk">Check</span> note. The full list of disagreements is in the last chapter, Reconciliation notes.</p>
 <p>Paragraph numbers such as (6.67) point to the official Manual so you can look up the full rule.</p>
@@ -151,15 +154,15 @@ main{padding:22px 16px 90px 38px}
 <tr><td><span class="tag bk">Book</span></td><td>Advice that appears in the uploaded book. I could not match it to the official list, so treat it as practical advice and follow your publisher's specifications first.</td></tr>
 <tr><td><span class="tag chk">Check</span></td><td>The book and the official list disagree, or a claim could not be confirmed. Look it up before you apply it.</td></tr></table></div>
 <div class="call an"><b class="l">Analogy</b>Style rules work like a kitchen's house recipes. Any single rule matters less than every cook following the same one, so the dish tastes the same on every plate. When two choices are both allowed, pick one, write it on your style sheet, and use it everywhere.</div>
-</div></details>
+</div></div>
 
-<details class="topic" id="start-jump" open><summary><h3>Find a rule fast</h3></summary><div class="body">
+<div class="topic" id="start-jump"><h3>Find a rule fast</h3><div class="body">
 <ul class="jumplist">
 <li><a href="#ch6-commas">Commas</a> <span>· Chapter 6</span></li>
 <li><a href="#ch6-colons">Capital after a colon</a> <span>· Chapter 6</span></li>
 <li><a href="#ch7-compounds">Hyphens in compounds</a> <span>· Chapter 7</span></li>
 <li><a href="#ch8-titles">Title case</a> <span>· Chapter 8</span></li>
-<li><a href="#ch8-identity">Black, Indigenous, white</a> <span>· Chapter 8</span></li>
+<li><a href="#ch8-identity">Black, Indigenous, White</a> <span>· Chapter 8</span></li>
 <li><a href="#ch9-general">Spelling out numbers</a> <span>· Chapter 9</span></li>
 <li><a href="#ch10-acronyms">Acronyms and a/an</a> <span>· Chapter 10</span></li>
 <li><a href="#ch12-block">Block quotations</a> <span>· Chapter 12</span></li>
@@ -167,9 +170,9 @@ main{padding:22px 16px 90px 38px}
 <li><a href="#ch14-books">Citing a book</a> <span>· Chapter 14</span></li>
 <li><a href="#ch14-ai">Citing AI output</a> <span>· Chapter 14</span></li>
 <li><a href="#app-checklist">Copyedit checklist</a> <span>· Appendix</span></li>
-</ul></div></details>
+</ul></div></div>
 
-<details class="topic" id="start-new" open><summary><h3>What changed in the 18th edition</h3></summary><div class="body">
+<div class="topic" id="start-new"><h3>What changed in the 18th edition</h3><div class="body">
 <p>Confirmed against the official list. Each change is explained again in its own chapter.</p>
 <div class="tw"><table><tr><th>Area</th><th>Chicago 18</th><th>Ref.</th><th>Chapter</th></tr>
 <tr><td>Pronouns</td><td>Singular <i>they</i> is endorsed, including for a person of unknown or unspecified gender</td><td>5.51</td><td>5</td></tr>
@@ -189,15 +192,15 @@ main{padding:22px 16px 90px 38px}
 <tr><td>Other languages</td><td>Words from a multilingual author's own vocabulary need no italics</td><td>11.4</td><td>11</td></tr>
 <tr><td>AI</td><td>New guidance for citing AI-generated content</td><td>14.112</td><td>14</td></tr>
 <tr><td>Author-date</td><td>In-text citations name up to two authors, then <i>et al.</i></td><td>13.23</td><td>13</td></tr></table></div>
-</div></details>
+</div></div>
 <div class="nav2" data-nav="start"></div>
 </section>
 
 <section class="chapter" id="ch1" data-part="Part I · Publishing and Editing" data-title="1 · Books and Journals">
-<header><div class="no">Chapter 1</div><h2>Books and Journals</h2>
+<header><h2>Books and Journals</h2><div class="no">Chapter 1</div>
 <p>How a manuscript becomes a book or a journal article, what the parts of each are called, and how digital publishing changed the process.</p></header>
 
-<details class="topic" id="ch1-process" open><summary><h3>The publishing process</h3></summary><div class="body">
+<div class="topic" id="ch1-process"><h3>The publishing process</h3><div class="body">
 <p>Publishing is a multistep process, and books and scholarly journals run on different tracks. Knowing the steps lets an author decide when to push, when to wait and who to ask.</p>
 <h4>Book publishing, step by step</h4>
 <ol class="flow">
@@ -216,9 +219,9 @@ main{padding:22px 16px 90px 38px}
 <li><b>Accept and publish</b>Copyedit, typeset, proofread</li>
 <li class="end"><b>Post-publication</b>Conferences, social media, visibility</li></ol>
 <div class="call an"><b class="l">Analogy</b>A book is a restaurant opening: you control the menu, the room and the launch date. A journal article is a food-safety inspection: independent experts decide whether it is allowed to serve, and you cook again if they ask.</div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch1-book" open><summary><h3>Parts of a printed book</h3></summary><div class="body">
+<div class="topic" id="ch1-book"><h3>Parts of a printed book</h3><div class="body">
 <p>A book has three sections, in this order: front matter, body, back matter.</p>
 <div class="tw"><table><tr><th>Section</th><th>Typical parts</th></tr>
 <tr><td>Front matter</td><td>Half-title page, title page, copyright page (notice, edition, ISBN), dedication, acknowledgments, table of contents, foreword (written by someone else), preface (written by the author), introduction</td></tr>
@@ -226,9 +229,9 @@ main{padding:22px 16px 90px 38px}
 <tr><td>Back matter</td><td>Appendixes, glossary, bibliography, index, author biography</td></tr>
 <tr><td>Outside the pages</td><td>Dust jacket, cover, spine, endpapers, headband and tailband</td></tr></table></div>
 <div class="call cf"><b class="l"><span class="tag chk">Check</span> Where acknowledgments go</b>The book says Chicago 18 now prefers acknowledgments in the back matter for most books. That item is not on the official change list I could open, so confirm it in the Manual's front-matter section before moving yours.</div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch1-journal"><summary><h3>Parts of a journal article</h3></summary><div class="body">
+<div class="topic" id="ch1-journal"><h3>Parts of a journal article</h3><div class="body">
 <p>Most articles follow IMRaD: Introduction, Methods, Results, Discussion. The order walks the reader from question to evidence to meaning.</p>
 <div class="tw"><table><tr><th>Part</th><th>What it does</th></tr>
 <tr><td>Title</td><td>Descriptive but not overloaded</td></tr>
@@ -241,18 +244,18 @@ main{padding:22px 16px 90px 38px}
 <tr><td>Discussion</td><td>Meaning, limits, next steps</td></tr>
 <tr><td>Conclusion and references</td><td>Main takeaway; every source cited, in Chicago style</td></tr>
 <tr><td>Optional</td><td>Literature review, acknowledgments, appendixes</td></tr></table></div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch1-ebook"><summary><h3>Electronic publishing</h3></summary><div class="body">
+<div class="topic" id="ch1-ebook"><h3>Electronic publishing</h3><div class="body">
 <ul>
 <li>E-publishing covers e-books, online magazines, digital journals and digital libraries.</li>
 <li>Desktop publishing in the 1980s let individuals produce and share documents cheaply. E-books took off in the late 1990s and 2000s as dedicated readers appeared.</li>
 <li>EPUB is the standard e-book format. One file works across readers, phones, tablets and computers.</li>
 <li>Open-access journals let readers read without a subscription. Faster review and the ability to publish data alongside articles are the main gains.</li>
 <li>Open issues: digital piracy, revenue, preservation, rights management, accessibility and the digital divide.</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch1-env"><summary><h3>Academic publishing and the publishing environment</h3></summary><div class="body">
+<div class="topic" id="ch1-env"><h3>Academic publishing and the publishing environment</h3><div class="body">
 <p>The book lists these 2025 trends. Treat them as context, not rules.</p>
 <ul>
 <li><b>AI in content creation.</b> Works best as a tool that supports human writers.</li>
@@ -263,15 +266,15 @@ main{padding:22px 16px 90px 38px}
 <li><b>Reader technology:</b> audiobooks, recommendation sites.</li>
 <li><b>Diversity, equity and inclusion</b> in what is published and how.</li></ul>
 <div class="call an"><b class="l">Analogy</b>The industry is a river that keeps changing course. The Manual is a map you re-draw every seven years or so; trust the newest edition for where the banks are now.</div>
-</div></details>
+</div></div>
 <div class="nav2" data-nav="ch1"></div>
 </section>
 
 <section class="chapter" id="ch2" data-part="Part I · Publishing and Editing" data-title="2 · Manuscript Preparation, Editing and Proofreading">
-<header><div class="no">Chapter 2</div><h2>Manuscript Preparation, Manuscript Editing, and Proofreading</h2>
+<header><h2>Manuscript Preparation, Manuscript Editing, and Proofreading</h2><div class="no">Chapter 2</div>
 <p>How to prepare a clean manuscript, what each kind of editor does, how proofs are checked and how authors and editors work together.</p></header>
 
-<details class="topic" id="ch2-prep" open><summary><h3>Preparing the manuscript</h3></summary><div class="body">
+<div class="topic" id="ch2-prep"><h3>Preparing the manuscript</h3><div class="body">
 <div class="call cf"><b class="l"><span class="tag bk">Book</span> Format specifics</b>The settings below are the book's recommended defaults. Your publisher, instructor or journal always overrides them.</div>
 <div class="tw"><table><tr><th>Element</th><th>Default</th></tr>
 <tr><td>Font</td><td>A plain readable face (Times New Roman, Arial or Calibri) at 12 point, used throughout</td></tr>
@@ -283,9 +286,9 @@ main{padding:22px 16px 90px 38px}
 <tr><td>Tables and figures</td><td>Placed near the first mention, or gathered at the end if the publisher asks; table label and title above, figure caption below; cite adapted sources in a note</td></tr>
 <tr><td>Notes and bibliography</td><td>Superscript numbers, numbered consecutively; footnotes at the page foot, endnotes before the bibliography; bibliography alphabetized with a hanging indent</td></tr>
 <tr><td>Front and back matter</td><td>Each front-matter section starts a new page; back matter can hold appendixes, glossary, endnotes and bibliography</td></tr></table></div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch2-edit"><summary><h3>Manuscript editing</h3></summary><div class="body">
+<div class="topic" id="ch2-edit"><h3>Manuscript editing</h3><div class="body">
 <h4>The four editing stages</h4>
 <ol class="flow">
 <li><b>Developmental</b>Structure, substance, audience fit</li>
@@ -304,9 +307,9 @@ main{padding:22px 16px 90px 38px}
 <li><span class="tag bk">Book</span> Publishers are encouraged to name translators on the front cover as well as the title page. A university-press summary of the 18th edition also lists this change.</li>
 <li><span class="tag bk">Book</span> AI-generated material generally cannot be copyrighted and needs acknowledgment when used.</li></ul>
 <div class="call an"><b class="l">Analogy</b>Editing is renovating a house in the right order: knock out walls first (developmental), then rework the rooms (line), then fix the wiring and trim (copyedit), then touch up paint after the movers leave (proofreading). Repainting before moving walls wastes the paint.</div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch2-proof"><summary><h3>Proofreading and proofs</h3></summary><div class="body">
+<div class="topic" id="ch2-proof"><h3>Proofreading and proofs</h3><div class="body">
 <p>Proofs are near-final pages showing the layout in print or digital form. Proofreaders compare them with the edited manuscript and catch typos, inconsistent formatting and typesetting errors. They do not rewrite.</p>
 <h4>What a proofreader checks</h4>
 <ol>
@@ -321,33 +324,33 @@ main{padding:22px 16px 90px 38px}
 <li>Software such as PerfectIt can check consistency, but it supports the proofreader and never replaces one.</li>
 <li><b>Digital media</b> add new checks: working hyperlinks and layout on different screens. In books and journals, notes and bibliographies need extra attention.</li></ul>
 <div class="call an"><b class="l">Analogy</b>Proofreading is the airport security check at the end: nobody there redesigns the plane, but everyone is looking for the one thing that must not board.</div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch2-electronic"><summary><h3>Electronic manuscripts</h3></summary><div class="body">
+<div class="topic" id="ch2-electronic"><h3>Electronic manuscripts</h3><div class="body">
 <ul>
 <li><b>Format.</b> Use the publisher's preferred format, usually Word (.doc or .docx).</li>
 <li><b>File names.</b> Clear and specific, for example <code>Smith_Novel_Title_Manuscript.docx</code>.</li>
 <li><b>Backups.</b> Keep copies in more than one place, such as cloud storage and an external drive.</li>
 <li><b>Keep styling simple.</b> Use italics for emphasis and titles; avoid heavy bold and underline. Use a clear heading hierarchy and tabs, not spaces, for indents. Complex formatting makes typesetting harder.</li>
 <li><b>Tools.</b> Track Changes, comments and version comparison.</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch2-author"><summary><h3>Author–editor relations</h3></summary><div class="body">
+<div class="topic" id="ch2-author"><h3>Author–editor relations</h3><div class="body">
 <div class="tw"><table><tr><th>Principle</th><th>In practice</th></tr>
 <tr><td>Clear communication</td><td>Authors state expectations and stay open to criticism. Editors explain why they change things</td></tr>
 <tr><td>Respect for voice</td><td>Edit for clarity and consistency, not for your own taste</td></tr>
 <tr><td>Flexibility</td><td>Negotiate changes; many problems have more than one good fix</td></tr>
 <tr><td>Timeliness</td><td>Meet revision and feedback deadlines so the schedule holds</td></tr></table></div>
 <p>The book notes that Chicago's detailed manuscript rules address nonfiction and do not cover fiction submissions.</p>
-</div></details>
+</div></div>
 <div class="nav2" data-nav="ch2"></div>
 </section>
 
 <section class="chapter" id="ch3" data-part="Part I · Publishing and Editing" data-title="3 · Illustrations and Tables">
-<header><div class="no">Chapter 3</div><h2>Illustrations and Tables</h2>
+<header><h2>Illustrations and Tables</h2><div class="no">Chapter 3</div>
 <p>When a figure or table earns its place, how to number, title, caption and credit it, and how to handle permissions.</p></header>
 
-<details class="topic" id="ch3-general" open><summary><h3>Purpose, placement and numbering</h3></summary><div class="body">
+<div class="topic" id="ch3-general"><h3>Purpose, placement and numbering</h3><div class="body">
 <ul>
 <li>A table or figure must add something words alone cannot: a trend, a comparison, a complicated data set. An unneeded image distracts the reader.</li>
 <li>Place each one as close as possible to the text that first mentions it. If layout forces them to the chapter end or an appendix, say so in the text.</li>
@@ -355,9 +358,9 @@ main{padding:22px 16px 90px 38px}
 <li>Refer to them by number in the text ("see Table 2"). Never write "the table below" or "the figure above"; the layout may move.</li>
 <li>Larger works such as theses and dissertations add a list of tables and a list of figures after the table of contents, each entry with number, title and page.</li></ul>
 <div class="call an"><b class="l">Analogy</b>A figure is a signpost on a hiking trail. Put it at the fork where the reader needs it, number it so people can say "meet me at sign 3," and do not plant signs where there is no turn.</div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch3-tables"><summary><h3>Building a table</h3></summary><div class="body">
+<div class="topic" id="ch3-tables"><h3>Building a table</h3><div class="body">
 <div class="tw"><table><tr><th>Part</th><th>Rule</th></tr>
 <tr><td>Number and title</td><td>Above the table. Number first, then a short descriptive title: <i>Table 1. Demographic breakdown of survey respondents</i></td></tr>
 <tr><td>Column heads</td><td>Brief, with units of measurement in the head, not repeated in every cell</td></tr>
@@ -367,9 +370,9 @@ main{padding:22px 16px 90px 38px}
 <tr><td>Source line</td><td>Under the notes when the data came from elsewhere</td></tr>
 <tr><td>Consistency</td><td>Same decimal places across a column; check every figure and every header when you proofread</td></tr></table></div>
 <p><span class="tag bk">Book</span> The book recommends the same typeface as the body text and a blank line between table and surrounding text. Follow the publisher's template if there is one.</p>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch3-figures"><summary><h3>Figures, captions and credit lines</h3></summary><div class="body">
+<div class="topic" id="ch3-figures"><h3>Figures, captions and credit lines</h3><div class="body">
 <p>Figures include photographs, charts, graphs, maps and drawings.</p>
 <ul>
 <li><b>Caption position.</b> Below a figure. The caption starts with the label and number, then a short description.</li>
@@ -382,9 +385,9 @@ main{padding:22px 16px 90px 38px}
 <li><span class="tag bk">Book</span> At least 300 dpi for print; TIFF for photographs and EPS for line art; prepare at final size. Your publisher's specifications override these.</li>
 <li>Send original, high-quality files. Review proofs closely; image reproduction is where errors hide.</li>
 <li>Do not manipulate data or images in a way that misleads.</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch3-permissions"><summary><h3>Permissions for illustrations</h3></summary><div class="body">
+<div class="topic" id="ch3-permissions"><h3>Permissions for illustrations</h3><div class="body">
 <h4>Step by step</h4>
 <ol class="flow">
 <li><b>Is it protected?</b>Public domain or open license?</li>
@@ -399,15 +402,15 @@ main{padding:22px 16px 90px 38px}
 <li>Public domain works have no restriction. Creative Commons licenses grant permission in advance with conditions (attribution, no commercial use). Confirm the exact license and follow it.</li>
 <li>Fair use depends on purpose, nature of the work, amount used and effect on the market. When in doubt, ask a lawyer.</li></ul>
 <div class="call cf"><b class="l"><span class="tag chk">Check</span> Copyright dates</b>The book says works made after 1923 are generally protected. The cutoff moves forward each January 1, so check the current public-domain date at copyright.gov before relying on a round number.</div>
-</div></details>
+</div></div>
 <div class="nav2" data-nav="ch3"></div>
 </section>
 
 <section class="chapter" id="ch4" data-part="Part I · Publishing and Editing" data-title="4 · Rights, Permissions, and Copyright Administration">
-<header><div class="no">Chapter 4</div><h2>Rights, Permissions, and Copyright Administration</h2>
+<header><h2>Rights, Permissions, and Copyright Administration</h2><div class="no">Chapter 4</div>
 <p>What copyright protects, how long it lasts, when to ask for permission, and how contracts and licenses work.</p></header>
 
-<details class="topic" id="ch4-basics" open><summary><h3>Copyright basics</h3></summary><div class="body">
+<div class="topic" id="ch4-basics"><h3>Copyright basics</h3><div class="body">
 <ul>
 <li>Copyright protects "original works of authorship," published or not: books, plays, music, art and other creative expression. In the United States it arises the moment a work is created and fixed in a tangible form.</li>
 <li><b>Exclusive rights:</b> reproduction, distribution, public performance, public display, derivative works, and digital audio transmission of sound recordings.</li>
@@ -416,9 +419,9 @@ main{padding:22px 16px 90px 38px}
 <li><b>Registration and notice.</b> Not required for protection, but registration with the U.S. Copyright Office is needed to sue for infringement and to claim statutory damages. A copyright notice warns the public and may deter copying.</li>
 <li><b>Infringement</b> is using an owner's exclusive rights without authorization. Remedies include injunctions, damages and, in some cases, criminal penalties.</li></ul>
 <div class="call an"><b class="l">Analogy</b>Copyright is a deed to a plot of land that comes with the land the moment it is made. Registering is recording the deed at the county office: you owned it already, but you cannot go to court over a trespasser without the record.</div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch4-fair"><summary><h3>Fair use and when to ask permission</h3></summary><div class="body">
+<div class="topic" id="ch4-fair"><h3>Fair use and when to ask permission</h3><div class="body">
 <p>Ask permission before using anything not yours that is still protected. Exceptions are public-domain works and fair use.</p>
 <div class="tw"><table><tr><th>Fair-use factor</th><th>Question to ask</th></tr>
 <tr><td>Purpose and character</td><td>Teaching, research, scholarship, criticism, news? Commercial or not?</td></tr>
@@ -435,18 +438,18 @@ main{padding:22px 16px 90px 38px}
 <li><b>Negotiate</b>Fees, terms, or refusal</li>
 <li class="end"><b>Written agreement</b>Keep it on file</li></ol>
 <p>Obtaining permission is a legal necessity and also a professional courtesy to the original creator.</p>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch4-contracts"><summary><h3>Contracts and licenses</h3></summary><div class="body">
+<div class="topic" id="ch4-contracts"><h3>Contracts and licenses</h3><div class="body">
 <ul>
 <li>A publishing contract is an enforceable agreement. It covers the rights granted, deadlines and deliverables, payment (advance, royalty rate) and what happens if either side fails. It should be precise and unambiguous.</li>
 <li>A <b>license</b> lets someone use the work without transferring ownership. An <b>exclusive</b> license gives one licensee sole authority to use the work in a stated way; a <b>nonexclusive</b> license lets the owner license others too. Spell out scope, territory, term and format.</li>
 <li><b>Copyright and AI.</b> The book says clauses about AI-generated material should say where content came from and who is responsible for it. Generally, AI-generated material cannot be copyrighted, and its use calls for acknowledgment.</li>
 <li><b>Good practice.</b> Verify that rights are clear before publishing; keep every contract, letter and authorization; have a lawyer who knows intellectual property read the contract.</li></ul>
 <div class="call an"><b class="l">Analogy</b>An exclusive license is renting your house to a single tenant who may not sublet and whom you cannot rent to again. A nonexclusive license is renting parking spots: many tenants, same lot, and you still own the lot.</div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch4-intl"><summary><h3>International copyright</h3></summary><div class="body">
+<div class="topic" id="ch4-intl"><h3>International copyright</h3><div class="body">
 <div class="tw"><table><tr><th>Agreement</th><th>What it does</th></tr>
 <tr><td>Berne Convention</td><td>Member countries honor each other's authors; protection arises automatically without formalities</td></tr>
 <tr><td>Universal Copyright Convention (1952)</td><td>An earlier framework allowing a notice requirement; mostly superseded for Berne members</td></tr>
@@ -455,15 +458,15 @@ main{padding:22px 16px 90px 38px}
 <ul>
 <li>Enforcement across borders is hard. Laws differ in term, exceptions and remedies, so check each country where you seek protection.</li>
 <li><b>Collective management organizations</b> license and collect royalties on behalf of many rights holders, which simplifies large-scale licensing, especially for music and photographs.</li></ul>
-</div></details>
+</div></div>
 <div class="nav2" data-nav="ch4"></div>
 </section>
 
 <section class="chapter" id="ch5" data-part="Part II · Style and Usage" data-title="5 · Grammar and Usage">
-<header><div class="no">Chapter 5</div><h2>Grammar and Usage</h2>
+<header><h2>Grammar and Usage</h2><div class="no">Chapter 5</div>
 <p>The parts of speech, sentence structure, agreement, verb forms and the usage questions that come up most often.</p></header>
 
-<details class="topic" id="ch5-parts" open><summary><h3>Parts of speech at a glance</h3></summary><div class="body">
+<div class="topic" id="ch5-parts"><h3>Parts of speech at a glance</h3><div class="body">
 <div class="tw"><table><tr><th>Part</th><th>Job</th><th>Example</th></tr>
 <tr><td>Noun</td><td>Names a person, place, thing or idea</td><td>teacher, Manila, honesty</td></tr>
 <tr><td>Pronoun</td><td>Replaces a noun</td><td>they, who, itself</td></tr>
@@ -474,9 +477,9 @@ main{padding:22px 16px 90px 38px}
 <tr><td>Conjunction</td><td>Joins words, phrases, clauses</td><td>and, but, because</td></tr>
 <tr><td>Interjection</td><td>Strong feeling</td><td>Oh!</td></tr></table></div>
 <div class="call an"><b class="l">Analogy</b>A sentence is a small crew on a boat. Nouns are the people, verbs are the rowing, modifiers are the gear, and conjunctions are the ropes that lash boats together. Grammar rules say who sits where so the boat does not tip.</div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch5-structure"><summary><h3>Sentence structure</h3></summary><div class="body">
+<div class="topic" id="ch5-structure"><h3>Sentence structure</h3><div class="body">
 <ul>
 <li>Every sentence has a subject and a predicate. Types are declarative, interrogative, imperative and exclamatory; structures are simple, compound, complex and compound-complex.</li>
 <li>Vary length. A run of long complex sentences blurs; a run of short ones chops. Mix them for rhythm.</li>
@@ -486,9 +489,9 @@ main{padding:22px 16px 90px 38px}
 <li><b>Comma splice.</b> Two independent clauses joined by only a comma. Fix with a period, semicolon, or comma plus conjunction.</li>
 <li><b>Modifiers</b> go next to what they modify. <i>Walking to the store, the rain soaked her</i> says the rain walked. Rewrite so the subject doing the walking follows the comma.</li>
 <li><b>Tense and point of view</b> should stay consistent within a passage unless the meaning changes.</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch5-agreement"><summary><h3>Agreement</h3></summary><div class="body">
+<div class="topic" id="ch5-agreement"><h3>Agreement</h3><div class="body">
 <h4>Subject–verb agreement</h4>
 <ul>
 <li>The verb agrees with its true subject, not the nearest noun: <i>The bouquet of roses is on the table.</i></li>
@@ -505,9 +508,9 @@ main{padding:22px 16px 90px 38px}
 <h4>Pronoun–antecedent agreement and singular <i>they</i></h4>
 <div class="call nw"><b class="l"><span class="tag new">New in 18</span> 5.51, 5.266</b>Chicago endorses singular <i>they</i> and <i>their</i> for a person of unknown or unspecified gender, and as the pronoun for a specific person who uses it. The official list adds that generic singular <i>they</i> also covers a person whose gender is concealed for privacy reasons (5.51, 5.266). <i>Each student should submit their assignment by Monday.</i> Rewording to a plural remains a fine option when the sentence reads better.</div>
 <ul><li>A collective noun acting as a unit takes <i>its</i>: <i>The committee granted its approval.</i></li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch5-verbs"><summary><h3>Verb forms</h3></summary><div class="body">
+<div class="topic" id="ch5-verbs"><h3>Verb forms</h3><div class="body">
 <ul>
 <li><b>Regular vs. irregular:</b> <i>walk, walked</i> vs. <i>go, went</i>. Check a dictionary when unsure.</li>
 <li><b>Transitive</b> verbs take an object; <b>intransitive</b> verbs do not. Some do both (<i>run</i>).</li>
@@ -517,9 +520,9 @@ main{padding:22px 16px 90px 38px}
 <li><b>Gerunds</b> end in <i>-ing</i> and act as nouns (<i>Running is fun</i>); <b>participles</b> act as adjectives (<i>a running faucet</i>).</li>
 <li><b>Split infinitives</b> (<i>to boldly go</i>) are acceptable when they read more clearly.</li>
 <li><b>Phrasal verbs</b> (<i>carry out, set up</i>) are verb plus particle. Use <i>set up</i> as a verb and <i>setup</i> as a noun.</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch5-usage"><summary><h3>Common usage questions and 18th-edition shifts</h3></summary><div class="body">
+<div class="topic" id="ch5-usage"><h3>Common usage questions and 18th-edition shifts</h3><div class="body">
 <div class="tw"><table><tr><th>Issue</th><th>Guidance</th><th>Status</th></tr>
 <tr><td>Singular <i>they</i></td><td>Endorsed (5.51); use the person's pronouns</td><td><span class="tag new">New in 18</span></td></tr>
 <tr><td><i>and/or</i></td><td>Avoid when one word will do: <i>cats or dogs</i> or <i>cats, dogs, or both</i></td><td>Long-standing advice</td></tr>
@@ -531,15 +534,15 @@ main{padding:22px 16px 90px 38px}
 <tr><td>AI-generated content</td><td>Cite it in the text or notes, not as an author; see Chapter 14</td><td><span class="tag new">New in 18</span></td></tr>
 <tr><td>Hashtags</td><td>Treat as words: capitalize each word for readability, #ThrowbackThursday</td><td><span class="tag bk">Book</span></td></tr></table></div>
 <div class="call cf"><b class="l"><span class="tag chk">Check</span> Where the book drifts</b>The book lists "capitalizing prepositions in titles" and "en dashes in complex compounds" as grammar items. They are real changes, but the precise rules are in Chapters 7 and 8 below, taken from the official list.</div>
-</div></details>
+</div></div>
 <div class="nav2" data-nav="ch5"></div>
 </section>
 
 <section class="chapter" id="ch6" data-part="Part II · Style and Usage" data-title="6 · Punctuation">
-<header><div class="no">Chapter 6</div><h2>Punctuation</h2>
+<header><h2>Punctuation</h2><div class="no">Chapter 6</div>
 <p>Commas, semicolons, colons, quotation marks, dashes and hyphens, with the new capital-after-colon rule and the new emoji guidance.</p></header>
 
-<details class="topic" id="ch6-commas" open><summary><h3>Commas</h3></summary><div class="body">
+<div class="topic" id="ch6-commas"><h3>Commas</h3><div class="body">
 <h4>Do I need a comma before this conjunction?</h4>
 <ol class="flow">
 <li><b>Find the conjunction</b>and, but, or, so, yet</li>
@@ -556,9 +559,9 @@ main{padding:22px 16px 90px 38px}
 <li><b>Numbers.</b> Comma in figures of four or more digits (2,345,678); not in years (2025) or page numbers.</li>
 <li><b>As well as.</b> Commas around it when it is parenthetical (<i>The CEO, as well as the board, attended</i>); none when it works like <i>and</i>.</li></ul>
 <div class="call nw"><b class="l"><span class="tag new">New in 18</span> 6.25</b>No comma between two imperative clauses joined by a conjunction: <i>Bring the file and email it tonight.</i></div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch6-semicolons"><summary><h3>Semicolons</h3></summary><div class="body">
+<div class="topic" id="ch6-semicolons"><h3>Semicolons</h3><div class="body">
 <ul>
 <li>Join two closely related independent clauses with no conjunction: <i>The results were inconclusive; further studies are needed.</i></li>
 <li>Before a conjunctive adverb (<i>however, therefore, moreover</i>) that joins two clauses: <i>The data arrived late; however, the analysis finished on time.</i></li>
@@ -566,9 +569,9 @@ main{padding:22px 16px 90px 38px}
 <li>Do not use one to introduce a list (that is a colon's job) or between a clause and a phrase.</li>
 <li>A semicolon goes right after the word, with no space before it, and sits outside closing quotation marks.</li></ul>
 <div class="call an"><b class="l">Analogy</b>A period is a full stop at a red light. A comma is a yield sign. A semicolon is a stop sign where you can still see the next car coming: the road is the same road.</div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch6-colons"><summary><h3>Colons</h3></summary><div class="body">
+<div class="topic" id="ch6-colons"><h3>Colons</h3><div class="body">
 <ul>
 <li>Introduce a list, an explanation, or a quotation after a complete clause.</li>
 <li>A colon should follow a complete sentence. Do not put one between a verb and its object, or after <i>such as</i> or <i>including</i>: <span class="ex no">She is interested in: biology and chemistry.</span></li>
@@ -576,9 +579,9 @@ main{padding:22px 16px 90px 38px}
 <li>No space before a colon; one space after.</li></ul>
 <div class="call nw"><b class="l"><span class="tag new">New in 18</span> 6.67 · Capital after a colon</b>When a colon is followed by a <b>complete sentence</b>, begin it with a capital letter: <i>The rule was clear: Every source must be cited.</i> A list or fragment after a colon stays lowercase.</div>
 <div class="call cf"><b class="l"><span class="tag chk">Check</span> Older rule</b>The book still describes capitals after a colon only for multiple sentences. The official 18th edition list supersedes that, so follow 6.67.</div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch6-quotes"><summary><h3>Quotation marks</h3></summary><div class="body">
+<div class="topic" id="ch6-quotes"><h3>Quotation marks</h3><div class="body">
 <ul>
 <li><b>Periods and commas</b> go inside closing quotation marks, always (American style).</li>
 <li><b>Colons and semicolons</b> go outside.</li>
@@ -587,9 +590,9 @@ main{padding:22px 16px 90px 38px}
 <li><b>Titles of short works</b> (articles, chapters, poems, songs) take quotation marks; long works take italics. See Chapter 8.</li>
 <li><b>Scare quotes</b> mark an unusual or ironic use. Use sparingly. Overuse makes readers doubt every word.</li>
 <li><b>Block quotations</b> and dialogue are in Chapter 12.</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch6-dashes"><summary><h3>Hyphens and dashes</h3></summary><div class="body">
+<div class="topic" id="ch6-dashes"><h3>Hyphens and dashes</h3><div class="body">
 <div class="tw"><table><tr><th>Mark</th><th>Use</th><th>Example</th></tr>
 <tr><td>Hyphen ( - )</td><td>Join compound modifiers before a noun, certain prefixes, fractions, spelled-out numbers 21–99</td><td>well-known writer, twenty-five</td></tr>
 <tr><td>En dash ( – )</td><td>Ranges; "to"; connect a pair of words in a compound; join an open compound</td><td>1998–2002; New York–London flight; post–World War II</td></tr>
@@ -597,32 +600,32 @@ main{padding:22px 16px 90px 38px}
 <div class="call nw"><b class="l"><span class="tag new">New in 18</span> 6.85 · People's names</b>Two or more names in a compound modifier take an en dash: <i>Epstein–Barr virus</i>, <i>Ali–Frazier match</i>. A single hyphenated surname keeps its hyphen: <i>Albers-Schönberg disease</i>.</div>
 <ul><li>Use consistent spacing: either no spaces around em dashes (Chicago) or spaced dashes (some publishers). Never mix.</li>
 <li>Do not use two em dashes in one sentence unless you must; the reader loses the thread. Fictional dialogue is the exception: more than two may appear (12.44).</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch6-other"><summary><h3>URLs, emojis and other marks</h3></summary><div class="body">
+<div class="topic" id="ch6-other"><h3>URLs, emojis and other marks</h3><div class="body">
 <div class="call nw"><b class="l"><span class="tag new">New in 18</span> 6.137 · Emojis</b>An emoji inside a sentence acts like a word; punctuate around it. An emoji that stands for a whole sentence goes after the final punctuation: <i>That worked.</i> 👍</div>
 <div class="call nw"><b class="l"><span class="tag new">New in 18</span> 6.120 · URLs</b>A URL's trailing slash may be kept. Do not add or remove characters from a URL to make it fit, and avoid breaking a URL at a hyphen.</div>
 <ul>
 <li>Use the ellipsis three dots (<i>. . .</i>) for omission in quotations; see Chapter 12.</li>
 <li>Parentheses and brackets: brackets mark your own insertion into a quotation or a parenthetical inside parentheses.</li>
 <li>Slashes are for <i>and/or</i> pairs only when needed; otherwise use a word.</li></ul>
-</div></details>
+</div></div>
 <div class="nav2" data-nav="ch6"></div>
 </section>
 
 <section class="chapter" id="ch7" data-part="Part II · Style and Usage" data-title="7 · Spelling, Distinctive Treatment of Words, and Compounds">
-<header><div class="no">Chapter 7</div><h2>Spelling, Distinctive Treatment of Words, and Compounds</h2>
+<header><h2>Spelling, Distinctive Treatment of Words, and Compounds</h2><div class="no">Chapter 7</div>
 <p>American spelling, compound words and hyphenation, foreign terms, italics, trademarks and word division.</p></header>
 
-<details class="topic" id="ch7-spelling" open><summary><h3>Spelling conventions</h3></summary><div class="body">
+<div class="topic" id="ch7-spelling"><h3>Spelling conventions</h3><div class="body">
 <ul>
 <li>Chicago uses standard American spelling and follows <i>Merriam-Webster's Collegiate Dictionary</i> first, with <i>Webster's Third</i> for words not in it. Choose the first-listed spelling.</li>
 <li>American habits: <i>-or</i> not <i>-our</i> (<i>color</i>), <i>-ize</i> not <i>-ise</i> (<i>organize</i>), <i>-er</i> not <i>-re</i> (<i>center</i>).</li>
 <li>For a British or other regional readership, an exception is acceptable if you follow it consistently.</li>
 <li>Record every decision on the style sheet.</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch7-compounds" open><summary><h3>Compounds and hyphenation</h3></summary><div class="body">
+<div class="topic" id="ch7-compounds"><h3>Compounds and hyphenation</h3><div class="body">
 <p>Compounds are written closed (<i>notebook</i>), hyphenated (<i>mother-in-law</i>) or open (<i>high school</i>). Check the dictionary first, then apply the rules below for new combinations.</p>
 <h4>Should a compound modifier have a hyphen?</h4>
 <ol class="flow">
@@ -647,41 +650,41 @@ main{padding:22px 16px 90px 38px}
 <li>The plural of a capital letter now takes an apostrophe: <i>A's</i>, <i>B's</i> (7.15, 7.68).</li>
 <li>German nouns used in English are capitalized if <i>Merriam-Webster</i> lists them that way (7.56). <i>Space bar</i> is lowercase (7.82).</li></ul></div>
 <div class="call cf"><b class="l"><span class="tag chk">Check</span></b>The book's list of new compounds is brief and loosely worded. For any specific word, confirm in <i>Merriam-Webster</i> and the Manual's hyphenation table (7.96).</div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch7-foreign"><summary><h3>Foreign terms, italics and emphasis</h3></summary><div class="body">
+<div class="topic" id="ch7-foreign"><h3>Foreign terms, italics and emphasis</h3><div class="body">
 <ul>
 <li><b>Familiar foreign words</b> in the dictionary (<i>raison d'être</i>, <i>schadenfreude</i>) are roman, not italic. Italicize only unfamiliar foreign terms on first use, then roman afterward.</li>
 <li>Give a translation or short gloss in parentheses or after the term on first use.</li>
 <li>Italics are for titles of long works, emphasis (sparingly), terms used as terms (<i>the word <u>they</u></i>), and unfamiliar foreign words.</li>
 <li>Use diacritics exactly as in the source: <i>García Márquez</i>, <i>Gabriel Fauré</i>.</li>
 <li>Be consistent about spelling out foreign letters and names. More on foreign languages in Chapter 11.</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch7-trademarks"><summary><h3>Trademarks and brand names</h3></summary><div class="body">
+<div class="topic" id="ch7-trademarks"><h3>Trademarks and brand names</h3><div class="body">
 <ul>
 <li>Capitalize trademarks and follow the owner's spelling: <i>iPhone</i>, <i>Kleenex</i>.</li>
 <li>Use a trademark as an adjective on a generic noun: <i>Kleenex tissues</i>, not <i>a Kleenex</i>. Prefer <i>photocopy</i> to <i>xerox</i> as a verb.</li>
 <li>Do not add ™ or ® in text; correct capitalization is enough.</li>
 <li>Some trademarks have become generic verbs (<i>google</i>); Chicago lowercases those that dictionaries do.</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch7-division"><summary><h3>Word division at line breaks</h3></summary><div class="body">
+<div class="topic" id="ch7-division"><h3>Word division at line breaks</h3><div class="body">
 <ul>
 <li>Divide between syllables according to the dictionary: <i>com·pre·hend</i>, not <i>compr-ehend</i>.</li>
 <li>Leave at least two letters at the end of a line and three at the start of the next. Never divide a word of five or fewer letters.</li>
 <li>Break compounds at the hyphen they already have; do not hyphenate the last word of a page.</li>
 <li>Keep proper names, numbers, and abbreviations together when possible.</li>
 <li>Software hyphenation helps, but review it on the final pages.</li></ul>
-</div></details>
+</div></div>
 <div class="nav2" data-nav="ch7"></div>
 </section>
 
 <section class="chapter" id="ch8" data-part="Part II · Style and Usage" data-title="8 · Names, Terms, and Titles of Works">
-<header><div class="no">Chapter 8</div><h2>Names, Terms, and Titles of Works</h2>
+<header><h2>Names, Terms, and Titles of Works</h2><div class="no">Chapter 8</div>
 <p>People, places, organizations, religious terms and titles of works, with the capitalization changes confirmed in the 18th edition.</p></header>
 
-<details class="topic" id="ch8-people" open><summary><h3>Personal names and titles</h3></summary><div class="body">
+<div class="topic" id="ch8-people"><h3>Personal names and titles</h3><div class="body">
 <ul>
 <li>Capitalize given names, middle names and surnames, but honor a person's own spelling (the author <i>bell hooks</i> chose lowercase for her pen name).</li>
 <li><b>Titles before names</b> are capitalized: <i>Dr. Susan Lee</i>, <i>Professor Alan Turing</i>. Titles after a name or used generically are lowercase: <i>Jane Doe, professor of biology</i>.</li>
@@ -691,9 +694,9 @@ main{padding:22px 16px 90px 38px}
 <li><b>Diacritics.</b> Keep them: <i>Gabriel García Márquez</i>, <i>Björk Guðmundsdóttir</i>.</li>
 <li><b>Alphabetizing.</b> Bibliography order is surname, then given name: <i>Doe, John</i>. Prefixes like <i>De Vries</i> and <i>Van Gogh</i> follow your style sheet's rule (sort under the prefix, or under the main name).</li></ul>
 <div class="call nw"><b class="l"><span class="tag new">New in 18</span> 8.22 · Titles after an adjective</b>A civil or military title keeps its capital after a modifier like <i>former</i> or <i>late</i>: <i>former President Carter</i>, <i>the late Senator Byrd</i>. Without the title directly before the name, lowercase: <i>the former president</i>.</div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch8-identity"><summary><h3>Racial, ethnic and identity terms</h3></summary><div class="body">
+<div class="topic" id="ch8-identity"><h3>Racial, ethnic and identity terms</h3><div class="body">
 <div class="call nw"><b class="l"><span class="tag new">New in 18</span> 8.39 · Capitalization</b>
 <ul><li><i>Black</i> is usually capitalized when referring to a racial or ethnic group.</li>
 <li><i>Indigenous</i> is capitalized when referring to peoples, as are specific nation and tribe names.</li>
@@ -703,9 +706,9 @@ main{padding:22px 16px 90px 38px}
 <li>Do not use these terms as nouns for individuals when an adjective works: <i>Black writers</i>, not <i>Blacks</i>.</li>
 <li>Be careful about changing terms in quotations or historical documents. Quote exactly, then comment if needed.</li>
 <li>Use gender-neutral job titles: <i>chair</i> for <i>chairman</i>, <i>flight attendant</i> for <i>stewardess</i>.</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch8-places"><summary><h3>Geographic names and regions</h3></summary><div class="body">
+<div class="topic" id="ch8-places"><h3>Geographic names and regions</h3><div class="body">
 <ul>
 <li>Capitalize place names including their generic part: <i>Mississippi River</i>, <i>Rocky Mountains</i>.</li>
 <li>Plural generics after two or more names are lowercase: <i>the Mississippi and Ohio rivers</i>.</li>
@@ -714,26 +717,26 @@ main{padding:22px 16px 90px 38px}
 <li>Time zones lowercase when general (<i>central time</i>), capitalized for formal names (<i>Central Daylight Time</i>).</li>
 <li>Celestial bodies: <i>Earth</i>, <i>the Moon</i>, <i>Halley's Comet</i> capitalized as proper names; <i>earth</i> and <i>moon</i> lowercase when general (8.139 adds <i>Halley's Comet</i>-style named comets; 8.149 capitalizes <i>Big Bang</i>).</li>
 <li><span class="tag new">New in 18</span> <i>Midwestern</i> and <i>Midwesterner</i> are capitalized (8.48). <i>County</i> is capitalized in Irish county names (8.52). <i>The River Thames</i>, <i>Nile Valley</i> and <i>Nile Delta</i> are capitalized (8.54).</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch8-orgs"><summary><h3>Organizations and institutions</h3></summary><div class="body">
+<div class="topic" id="ch8-orgs"><h3>Organizations and institutions</h3><div class="body">
 <ul>
 <li>Capitalize the full official name: <i>University of Chicago</i>, <i>United Nations</i>. Lowercase generic later references: <i>the university</i>, <i>the department</i>.</li>
 <li>Formal titles inside an organization are capitalized before a name (<i>President Maria Lopez</i>) and lowercase after or standing alone (<i>the president</i>).</li>
 <li>Define an acronym on first use with the name spelled out, then use the acronym consistently (see Chapter 10).</li>
 <li>Cite organizational publications under the organization as author.</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch8-religion"><summary><h3>Religious names and terms</h3></summary><div class="body">
+<div class="topic" id="ch8-religion"><h3>Religious names and terms</h3><div class="body">
 <ul>
 <li>Capitalize names of deities and revered figures (<i>God</i>, <i>Allah</i>, <i>the Buddha</i>), and pronouns for them follow a lowercase style unless the author wants otherwise. Be consistent.</li>
 <li>Capitalize names of religions, denominations and movements: <i>Roman Catholicism</i>, <i>Sunni Islam</i>, <i>Zen Buddhism</i>. Lowercase generic <i>church</i>, <i>temple</i>, <i>mosque</i>.</li>
 <li>Sacred texts: capitalize, no italics (<i>the Bible</i>, <i>the Qur'an</i>, <i>the Talmud</i>); books and chapters of a text are capitalized and roman (<i>the Gospel of Matthew</i>).</li>
 <li>Events and holidays: <i>the Last Supper</i>, <i>the Exodus</i>, <i>Easter</i>, <i>Diwali</i>. Generic ceremonies and objects are lowercase.</li>
 <li><i>heaven</i> and <i>hell</i> are lowercase in general use.</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch8-titles" open><summary><h3>Titles of works: capitalization and formatting</h3></summary><div class="body">
+<div class="topic" id="ch8-titles"><h3>Titles of works: capitalization and formatting</h3><div class="body">
 <h4>Capitalizing a title in title case</h4>
 <ol class="flow">
 <li><b>First and last word</b>Always capitalize</li>
@@ -753,15 +756,15 @@ main{padding:22px 16px 90px 38px}
 <li>Use <b>sentence case</b> if your publisher or the author-date reference list calls for it, and apply it uniformly.</li>
 <li>Capitalize the first word after a colon in a subtitle.</li></ul>
 <div class="call an"><b class="l">Analogy</b>Title case is dressing for a formal dinner: the important words wear the dress shirt, and the small connectors (<i>of, in, the</i>) stay in the casual jacket. The 18th edition just moved the line so longer prepositions now dress up too.</div>
-</div></details>
+</div></div>
 <div class="nav2" data-nav="ch8"></div>
 </section>
 
 <section class="chapter" id="ch9" data-part="Part II · Style and Usage" data-title="9 · Numbers">
-<header><div class="no">Chapter 9</div><h2>Numbers</h2>
+<header><h2>Numbers</h2><div class="no">Chapter 9</div>
 <p>When to spell out, when to use numerals, and how to write dates, times, money, percentages and decimals.</p></header>
 
-<details class="topic" id="ch9-general" open><summary><h3>Spell out or use numerals?</h3></summary><div class="body">
+<div class="topic" id="ch9-general"><h3>Spell out or use numerals?</h3><div class="body">
 <ol class="flow">
 <li class="dec"><b>Is it a technical, scientific or statistical context?</b></li>
 <li><b>Yes</b>Use numerals for all exact quantities (<i>4 liters</i>)</li>
@@ -779,9 +782,9 @@ main{padding:22px 16px 90px 38px}
 <div class="call nw"><b class="l"><span class="tag new">New in 18</span> 9.5 · Starting a sentence</b>A year written as a numeral may begin a sentence (<i>2025 marked a turning point.</i>), though Chicago prefers prefacing it with "The year": <i>The year 2025 marked a turning point.</i> Terms that mix a numeral and a word, such as <i>7-Eleven</i>, may also begin a sentence. Spell out other numbers that begin a sentence, or recast: <i>A total of 250 students attended.</i></div>
 <div class="call nw"><b class="l"><span class="tag new">New in 18</span> 9.33 · Ordinal days</b>Numerals may be used for ordinal days, even when the day stands alone: <i>the 25th of May</i>, <i>the 25th</i>. Elsewhere, the cardinal form (<i>July 4</i>) is still the norm for dates.</div>
 <div class="call an"><b class="l">Analogy</b>Words for small numbers are like shorthand a reader can say out loud without losing the thread. Numerals for large and exact numbers are like a shopping receipt: you scan for precise figures and do not read them aloud.</div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch9-dates"><summary><h3>Dates and times</h3></summary><div class="body">
+<div class="topic" id="ch9-dates"><h3>Dates and times</h3><div class="body">
 <ul>
 <li><b>Dates.</b> Month day, year: <i>Friday, July 4, 2025</i>. Use cardinal numerals (<i>July 4</i>, not <i>July 4th</i>).</li>
 <li><b>Day-month-year</b> style (<i>4 July 2025</i>) is fine if used consistently, with no commas.</li>
@@ -790,9 +793,9 @@ main{padding:22px 16px 90px 38px}
 <li><b>Eras.</b> <i>BCE</i> and <i>CE</i> or <i>BC</i> and <i>AD</i>, in small capitals or capitals without periods; consistent throughout.</li>
 <li><b>Times.</b> Spell out with <i>o'clock</i> or in numerals with a.m. or p.m.: <i>3 p.m.</i>, <i>9:30 a.m.</i> Use <i>noon</i> and <i>midnight</i> in text.</li>
 <li><b>Time zones.</b> <i>Central time</i> in general, <i>Central Daylight Time</i> formally, <i>CDT</i> as abbreviation.</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch9-money"><summary><h3>Money, percentages, decimals</h3></summary><div class="body">
+<div class="topic" id="ch9-money"><h3>Money, percentages, decimals</h3><div class="body">
 <div class="tw"><table><tr><th>Topic</th><th>Rule</th><th>Example</th></tr>
 <tr><td>Dollar amounts</td><td>Symbol with numerals; whole amounts omit .00; spell out the amount only when the number itself is spelled out in running text</td><td>$25; twenty dollars</td></tr>
 <tr><td>Cents and pence</td><td>Include decimal for fractional amounts</td><td>$10.50; €99.99</td></tr>
@@ -802,15 +805,15 @@ main{padding:22px 16px 90px 38px}
 <tr><td>Percentages</td><td>Humanities: numeral with <i>percent</i>. Scientific and technical: numeral with the % sign</td><td>5 percent; 5%</td></tr>
 <tr><td>Decimals</td><td>A zero before the decimal point when the number is less than one; keep the same decimal places in a column</td><td>0.03; 0.75 grams</td></tr>
 <tr><td>Fractions</td><td>Spell out simple fractions in running text; hyphenate when used as a modifier</td><td>one-half; two-thirds majority</td></tr></table></div>
-</div></details>
+</div></div>
 <div class="nav2" data-nav="ch9"></div>
 </section>
 
 <section class="chapter" id="ch10" data-part="Part II · Style and Usage" data-title="10 · Abbreviations">
-<header><div class="no">Chapter 10</div><h2>Abbreviations</h2>
+<header><h2>Abbreviations</h2><div class="no">Chapter 10</div>
 <p>When to abbreviate, how to introduce an abbreviation, which ones take periods and how to handle geographic, time and scientific abbreviations.</p></header>
 
-<details class="topic" id="ch10-general" open><summary><h3>General principles</h3></summary><div class="body">
+<div class="topic" id="ch10-general"><h3>General principles</h3><div class="body">
 <ul>
 <li>Abbreviate to save space and avoid repeating a long term, but only when it helps the reader.</li>
 <li><b>Clarity first.</b> Do not use an abbreviation the reader may not know, and do not coin one for a term used only a few times.</li>
@@ -822,9 +825,9 @@ main{padding:22px 16px 90px 38px}
 <div class="call nw"><b class="l"><span class="tag new">New in 18</span> 10.3 · Long works</b>In a book, an abbreviation may be spelled out again at the first use in each chapter, so readers who skip around are not lost. In a short work, define once.</div>
 <div class="call nw"><b class="l"><span class="tag new">New in 18</span> 10.25–10.27 · Identity-related abbreviations</b>The 18th edition adds guidance on abbreviations related to race and ethnicity (10.25), gender identity and sexual orientation (10.26), and health and disability status (10.27). Read those paragraphs before abbreviating identity terms.</div>
 <div class="call nw"><b class="l"><span class="tag new">New in 18</span> More changes in Chapter 10</b>Guidance on abbreviations at the start of a sentence (10.11) and on social abbreviations and emojis (10.78). <i>Cmdr.</i> is the usual form of the military rank (10.17). <i>Digital object identifier</i> may be lowercased although DOI is a trademark (10.55). A firearm caliber used as a modifier may drop the space: <i>a 9mm Luger</i> (10.64). <i>Week</i> may be abbreviated <i>wk.</i> (10.76).</div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch10-acronyms" open><summary><h3>Acronyms, initialisms and a/an</h3></summary><div class="body">
+<div class="topic" id="ch10-acronyms"><h3>Acronyms, initialisms and a/an</h3><div class="body">
 <div class="tw"><table><tr><th>Type</th><th>How it is said</th><th>Example</th></tr>
 <tr><td>Acronym</td><td>As a word</td><td>NASA, UNESCO</td></tr>
 <tr><td>Initialism</td><td>Letter by letter</td><td>FBI, BBC</td></tr></table></div>
@@ -834,41 +837,41 @@ main{padding:22px 16px 90px 38px}
 <li>Do not write redundantly: <i>PIN number</i> and <i>ATM machine</i> repeat the last word.</li>
 <li>Use <i>the</i> only if it is pronounced: <i>the FBI</i> but <i>NASA</i>.</li></ul>
 <div class="call an"><b class="l">Analogy</b>An acronym is a nickname everyone can say in one breath (Tom, NASA). An initialism is a signature made of initials (J.R.R., FBI). Either way, introduce the person before you use the nickname.</div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch10-geo"><summary><h3>Geographic abbreviations</h3></summary><div class="body">
+<div class="topic" id="ch10-geo"><h3>Geographic abbreviations</h3><div class="body">
 <ul>
 <li>In running text, spell out state, province and country names. Use abbreviations in addresses and notes.</li>
 <li>Postal abbreviations (<i>IL</i>, <i>NY</i>) only with a ZIP code or in mailing addresses.</li>
 <li><i>US</i> and <i>UK</i> as adjectives are acceptable without periods: <i>US policy</i>; spell out as nouns where possible.</li>
 <li>Compass points: spell out in text (<i>north</i>); abbreviate in addresses (<i>N</i>).</li>
 <li><b>Periods.</b> Chicago omits periods in all-capital abbreviations but keeps them with lowercase Latin and Latin-derived abbreviations (<i>e.g.</i>, <i>i.e.</i>, <i>etc.</i>, <i>a.m.</i>).</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch10-time"><summary><h3>Time, dates and eras</h3></summary><div class="body">
+<div class="topic" id="ch10-time"><h3>Time, dates and eras</h3><div class="body">
 <ul>
 <li>Spell out months and days in text; abbreviate in tables, notes and lists (<i>Jan.</i>, <i>Mon.</i>).</li>
 <li><i>a.m.</i> and <i>p.m.</i> in lowercase with periods or small capitals, matching your style sheet.</li>
 <li><i>BCE</i>, <i>CE</i>, <i>BC</i>, <i>AD</i>: capitals; <i>AD</i> precedes the year (<i>AD 476</i>), the others follow (<i>44 BCE</i>).</li>
 <li>Time zones: <i>EST</i>, <i>PST</i>, <i>UTC</i>, without periods.</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch10-science"><summary><h3>Scientific and technical abbreviations</h3></summary><div class="body">
+<div class="topic" id="ch10-science"><h3>Scientific and technical abbreviations</h3><div class="body">
 <ul>
 <li><b>Units of measurement.</b> Use SI symbols without periods and without an <i>s</i> in the plural: <i>5 kg</i>, <i>12 cm</i>. Spell out the unit when no number accompanies it.</li>
 <li><b>Chemical elements and compounds.</b> Use standard symbols: <i>H<sub>2</sub>O</i>, <i>NaCl</i>.</li>
 <li><b>Latin abbreviations.</b> <i>e.g.</i> (for example), <i>i.e.</i> (that is), <i>etc.</i>, <i>cf.</i>, <i>et al.</i> keep periods. Put a comma after <i>e.g.</i> and <i>i.e.</i> Inside parentheses is the best home for them; use the English words in running prose.</li>
 <li><b>Citation abbreviations.</b> <i>No.</i> (number), <i>vol.</i>, <i>ed.</i>, <i>trans.</i>, <i>pt.</i>; <i>ibid.</i> is avoided in favor of short-form notes.</li>
 <li>Define a specialized abbreviation the first time in each document and again in each chapter if the work is long.</li></ul>
-</div></details>
+</div></div>
 <div class="nav2" data-nav="ch10"></div>
 </section>
 
 <section class="chapter" id="ch11" data-part="Part II · Style and Usage" data-title="11 · Languages Other Than English">
-<header><div class="no">Chapter 11</div><h2>Languages Other Than English</h2>
+<header><h2>Languages Other Than English</h2><div class="no">Chapter 11</div>
 <p>Handling foreign words, titles, quotations, diacritics and transliteration inside English text.</p></header>
 
-<details class="topic" id="ch11-terms" open><summary><h3>Foreign words in English text</h3></summary><div class="body">
+<div class="topic" id="ch11-terms"><h3>Foreign words in English text</h3><div class="body">
 <ul>
 <li>Words listed in the dictionary as English are set in roman: <i>cliché</i>, <i>résumé</i>, <i>fiancée</i>.</li>
 <li>Unfamiliar foreign words are italic on first use, and roman after that if used repeatedly.</li>
@@ -878,18 +881,18 @@ main{padding:22px 16px 90px 38px}
 <li>Keep diacritics and special letters exactly: <i>ñ</i>, <i>é</i>, <i>ø</i>, <i>ß</i>.</li>
 <li>Capitalize foreign words by the conventions of their language when used in a quoted or titled context.</li></ul>
 <div class="call an"><b class="l">Analogy</b>A foreign word is a houseguest. Dictionary words have been living in the house for years and stay in everyday clothes. A new guest gets introduced (italics and a gloss), then fades into the household once they are around often.</div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch11-translit"><summary><h3>Transliteration and romanization</h3></summary><div class="body">
+<div class="topic" id="ch11-translit"><h3>Transliteration and romanization</h3><div class="body">
 <ul>
 <li>Transliteration converts a non-Latin script into Latin letters using a standard system: pinyin for Chinese, Hepburn for Japanese, ALA–LC for Russian and other scripts.</li>
 <li>Choose one system for the whole work and record it. Do not mix systems.</li>
 <li>Keep the common English spellings of widely known names (<i>Beijing</i>, <i>Tokyo</i>, <i>Tolstoy</i>).</li>
 <li>Give the original script in parentheses after the first romanized term if it helps specialists.</li>
 <li>Preserve diacritics and special characters required by the system (macrons in Japanese romanization, for example).</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch11-titles"><summary><h3>Titles and quotations in other languages</h3></summary><div class="body">
+<div class="topic" id="ch11-titles"><h3>Titles and quotations in other languages</h3><div class="body">
 <ul>
 <li><b>Capitalize titles by the language's own rule.</b> French, Spanish and Italian titles usually capitalize the first word and proper nouns only. German capitalizes all nouns. Russian follows sentence-style.</li>
 <li><b>Italics or quotation marks</b> follow the same pattern as English titles.</li>
@@ -900,15 +903,15 @@ main{padding:22px 16px 90px 38px}
 <li>Use the punctuation of the English text around foreign quotations, except inside the quotation itself.</li></ul>
 <div class="call nw"><b class="l"><span class="tag new">New in 18</span> 11.4 · Multilingual vocabulary</b>Words from other languages that belong to a multilingual author's, narrator's or character's own vocabulary no longer need italics.</div>
 <div class="call nw"><b class="l"><span class="tag new">New in 18</span> More changes in Chapter 11</b>Machine translations are credited to the translation service and may be edited without square brackets (11.16–17). French organization names can be capitalized in title case in English: <i>Bibliothèque Nationale</i> (11.29). Single German quotation marks may be used for a quotation within a quotation (11.44). New coverage: language tags in electronic formats (11.7), the capital German sharp s (11.48), Indigenous languages (11.49–52), Korean romanization (11.95–96) and South Asian capitalization in transliterated text (11.119). A hyphenated <i>al-</i> in a transliterated Arabic proper noun may stay lowercase at the start of a title (11.87). Translators on the front cover are covered in 1.79 (Chapter 1).</div>
-</div></details>
+</div></div>
 <div class="nav2" data-nav="ch11"></div>
 </section>
 
 <section class="chapter" id="ch12" data-part="Part II · Style and Usage" data-title="12 · Quotations and Dialogue">
-<header><div class="no">Chapter 12</div><h2>Quotations and Dialogue</h2>
+<header><h2>Quotations and Dialogue</h2><div class="no">Chapter 12</div>
 <p>Quoting accurately, block quotations, alterations, epigraphs, dialogue formatting and translations of quotations.</p></header>
 
-<details class="topic" id="ch12-basics" open><summary><h3>Quoting accurately</h3></summary><div class="body">
+<div class="topic" id="ch12-basics"><h3>Quoting accurately</h3><div class="body">
 <ul>
 <li>Quote exactly, including spelling, capitalization and punctuation of the source, but you may adjust the first letter's case and the final punctuation to fit your sentence.</li>
 <li>Credit the source for every quotation. Quoting someone else's words without credit is plagiarism.</li>
@@ -917,9 +920,9 @@ main{padding:22px 16px 90px 38px}
 <li><b>Emphasis.</b> If you add italics, say <i>[emphasis added]</i>.</li>
 <li><b>Single quotation marks</b> sit inside double ones for a quote within a quote.</li>
 <li><b>Scare quotes</b> and terms used as terms: see Chapter 6.</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch12-block" open><summary><h3>Block quotations</h3></summary><div class="body">
+<div class="topic" id="ch12-block"><h3>Block quotations</h3><div class="body">
 <ol class="flow">
 <li class="dec"><b>Quotation about 100 words or longer, or five or more lines?</b></li>
 <li><b>Yes: block quotation</b>Indent as a block; no quotation marks</li>
@@ -929,9 +932,9 @@ main{padding:22px 16px 90px 38px}
 <li>Put the source citation after the block, outside the closing punctuation of the quotation: either as a note number or in parentheses in author-date.</li>
 <li>If the block continues into your sentence, do not indent the continuation paragraph.</li></ul>
 <div class="call cf"><b class="l"><span class="tag chk">Check</span> Threshold</b>The book says "more than five lines." The Manual's guidance is roughly 100 words or at least five lines. Use the Manual's measure unless your publisher sets another.</div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch12-dialogue"><summary><h3>Dialogue</h3></summary><div class="body">
+<div class="topic" id="ch12-dialogue"><h3>Dialogue</h3><div class="body">
 <ul>
 <li>Begin a new paragraph for each speaker.</li>
 <li>Double quotation marks (American style) around spoken words; single marks for quotes within speech.</li>
@@ -941,32 +944,32 @@ main{padding:22px 16px 90px 38px}
 <li>Text messages and other media can be set in italic or a different typeface, or in quotation marks. Fiction may drop quotation marks altogether if done consistently.</li></ul>
 <div class="call nw"><b class="l"><span class="tag new">New in 18</span> 12.41–12.52</b>Expanded guidance on speaker tags, interrupted speech, thoughts, texts, and dialogue written without quotation marks.</div>
 <div class="call nw"><b class="l"><span class="tag new">New in 18</span> More changes in Chapter 12</b>No comma is required between an ellipsis and a speech tag (12.43). More than two em dashes may appear in one sentence of fictional dialogue (12.44). With an em-dash attribution run in at the end of an epigraph, no space precedes the em dash (12.35). New guidance on blurbs (12.38), interviews transcribed by authors (12.57) and the Unicode ellipsis character versus unspaced periods (12.68). The 17th edition's separate chapter on mathematics is gone; math is covered in 3.29, 6.108, 6.130, 7.45, 7.73, 9.17, 10.70, 10.71 and 12.69.</div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch12-epigraphs"><summary><h3>Epigraphs and translated quotations</h3></summary><div class="body">
+<div class="topic" id="ch12-epigraphs"><h3>Epigraphs and translated quotations</h3><div class="body">
 <ul>
 <li><b>Epigraph.</b> A short quotation at the start of a book or chapter. Set apart without quotation marks; source line below with an em dash and the author's name and, if needed, title.</li>
 <li>Cite epigraph sources briefly in the epigraph itself, not in a note.</li>
 <li><b>Translations.</b> Say who translated, give the original only when needed, and follow the translation's punctuation conventions in English.</li>
 <li>Obtain permission for translated and quoted material when the quotation is not fair use.</li></ul>
-</div></details>
+</div></div>
 <div class="nav2" data-nav="ch12"></div>
 </section>
 
 <section class="chapter" id="ch13" data-part="Part III · Source Citations and Indexes" data-title="13 · Source Citations">
-<header><div class="no">Chapter 13</div><h2>Source Citations</h2>
+<header><h2>Source Citations</h2><div class="no">Chapter 13</div>
 <p>Why we cite, the two Chicago systems, how to choose between them, when a citation is required and how to prepare a bibliography.</p></header>
 
-<details class="topic" id="ch13-purpose" open><summary><h3>Why we cite</h3></summary><div class="body">
+<div class="topic" id="ch13-purpose"><h3>Why we cite</h3><div class="body">
 <ul>
 <li><b>Credit and credibility.</b> Citations show where ideas and evidence came from.</li>
 <li><b>Verification.</b> Readers can find the source and judge it.</li>
 <li><b>Conversation.</b> They place your work within a scholarly discussion.</li>
 <li><b>Professionalism.</b> Consistent citation makes writing easier to trust and to read.</li>
 <li><b>Digital era.</b> Cite stable identifiers (DOIs), archived versions where useful, and give access dates only when publishers require them.</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch13-systems" open><summary><h3>The two systems</h3></summary><div class="body">
+<div class="topic" id="ch13-systems"><h3>The two systems</h3><div class="body">
 <ol class="flow">
 <li class="dec"><b>Which field are you writing for?</b></li>
 <li><b>Humanities, history, arts, literature</b>Notes and bibliography</li>
@@ -979,9 +982,9 @@ main{padding:22px 16px 90px 38px}
 <tr><td>Date position</td><td>With publication facts</td><td>Right after the author's name</td></tr>
 <tr><td>Best for</td><td>Source discussed in detail; commentary in notes</td><td>Many sources cited briefly; the date matters</td></tr></table></div>
 <div class="call an"><b class="l">Analogy</b>Notes and bibliography is a museum with placards beside each painting (footnotes) plus a catalog at the end (bibliography). Author-date is a library with call numbers on the spines: short tags in the text, full records on one shelf at the end.</div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch13-new"><summary><h3>Updates in the 18th edition</h3></summary><div class="body">
+<div class="topic" id="ch13-new"><h3>Updates in the 18th edition</h3><div class="body">
 <div class="call nw"><b class="l"><span class="tag new">New in 18</span></b>
 <ul>
 <li><b>Six authors (13.23, 13.107).</b> A bibliography or reference list names up to six authors. With seven or more, name the first three, then <i>et al.</i> In notes and author-date text, three or more authors: first author plus <i>et al.</i></li>
@@ -993,9 +996,9 @@ main{padding:22px 16px 90px 38px}
 <li><b>Place of publication (14.30).</b> No longer needed for books, though you may include it.</li>
 <li><b>URLs (13.11, 14.104).</b> Shortened URLs and Wayback Machine captures are addressed.</li>
 <li><b>AI (14.112).</b> New guidance; see Chapter 14.</li></ul></div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch13-when"><summary><h3>When to cite</h3></summary><div class="body">
+<div class="topic" id="ch13-when"><h3>When to cite</h3><div class="body">
 <ul>
 <li>Direct quotations.</li>
 <li>Paraphrases and summaries of someone's argument.</li>
@@ -1005,9 +1008,9 @@ main{padding:22px 16px 90px 38px}
 <li>Your own previously published work, when you reuse it. Say how it has changed if you adapt it.</li>
 <li><b>No citation</b> for common knowledge, meaning facts widely known and undisputed.</li>
 <li>When in doubt, cite.</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch13-levels"><summary><h3>Levels of citation and preparing a bibliography</h3></summary><div class="body">
+<div class="topic" id="ch13-levels"><h3>Levels of citation and preparing a bibliography</h3><div class="body">
 <ul>
 <li><b>Levels.</b> Match the detail to the audience: a full note on first mention, short notes after; a general source note for a chapter; a brief author-date for informal work.</li>
 <li><b>Bibliography.</b> Alphabetize by author surname (or title when there is no author). Use a hanging indent. Heading: <i>Bibliography</i> or <i>Selected Bibliography</i>; in author-date, <i>References</i>.</li>
@@ -1015,15 +1018,15 @@ main{padding:22px 16px 90px 38px}
 <li><b>Publication details.</b> Publisher, year, edition, volume; the place is optional in the 18th edition.</li>
 <li><b>Electronic sources.</b> Add a DOI or stable URL. Include an access date only when no publication date is available or the publisher asks.</li></ul>
 <div class="call cf"><b class="l"><span class="tag chk">Check</span> Dates and examples</b>The citation patterns in this guide use invented sources so you can see the form without a real book's data. The book's own examples are not reproduced here.</div>
-</div></details>
+</div></div>
 <div class="nav2" data-nav="ch13"></div>
 </section>
 
 <section class="chapter" id="ch14" data-part="Part III · Source Citations and Indexes" data-title="14 · Source Citations: Examples">
-<header><div class="no">Chapter 14</div><h2>Source Citations: Examples</h2>
+<header><h2>Source Citations: Examples</h2><div class="no">Chapter 14</div>
 <p>Patterns for books, journal articles, unpublished material and AI, in both systems. Sources are invented.</p></header>
 
-<details class="topic" id="ch14-books" open><summary><h3>Books</h3></summary><div class="body">
+<div class="topic" id="ch14-books"><h3>Books</h3><div class="body">
 <div class="tw"><table><tr><th>Element</th><th>Pattern</th></tr>
 <tr><td>Note (first)</td><td>1. Jordan Reyes, <i>The Tide Ledger</i> (Cebu City: Harbor Press, 2019), 45.</td></tr>
 <tr><td>Note (short)</td><td>2. Reyes, <i>Tide Ledger</i>, 61.</td></tr>
@@ -1035,9 +1038,9 @@ main{padding:22px 16px 90px 38px}
 <tr><td>Three or more authors</td><td>Note: first author plus <i>et al.</i> Bibliography: list up to six authors; with seven or more, first three plus <i>et al.</i></td></tr></table></div>
 <p>The place of publication is optional in the 18th edition (14.30); include it if your publisher wants it or the book is old.</p>
 <div class="call nw"><b class="l"><span class="tag new">New in 18</span> More changes in Chapter 14</b>A page range for a chapter in an edited book is no longer required in a bibliography or reference list (14.8). Use "published by the author" (<i>pub. by author</i> in notes) rather than "self-published", and skip the distribution platform (14.36). Presentation details are no longer in parentheses in a note (14.115). Include museum accession numbers for artwork when available (14.133). New guidance on illustrators (14.6), preprints and forthcoming articles (14.75–76), Indigenous sources (14.136–37) and databases and datasets (14.157). Unpublished manuscripts that others cannot consult are usually left out of the bibliography (14.114).</div>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch14-journal"><summary><h3>Journal articles</h3></summary><div class="body">
+<div class="topic" id="ch14-journal"><h3>Journal articles</h3><div class="body">
 <div class="tw"><table><tr><th>Element</th><th>Pattern</th></tr>
 <tr><td>Note</td><td>3. Amara Cole, "Seagrass Grazing Rates," <i>Journal of Coastal Studies</i> 14, no. 2 (2022): 113.</td></tr>
 <tr><td>Bibliography</td><td>Cole, Amara. "Seagrass Grazing Rates." <i>Journal of Coastal Studies</i> 14, no. 2 (2022): 101–18. https://doi.org/10.0000/example.</td></tr>
@@ -1046,17 +1049,17 @@ main{padding:22px 16px 90px 38px}
 <ul>
 <li>Give the DOI as a full URL when there is one; otherwise a stable URL.</li>
 <li>For articles read online, no access date unless the publisher requires one.</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch14-unpublished"><summary><h3>Unpublished and personal sources</h3></summary><div class="body">
+<div class="topic" id="ch14-unpublished"><h3>Unpublished and personal sources</h3><div class="body">
 <ul>
 <li><b>Personal letters and emails.</b> Cite in a note or in the text, not in the bibliography: <i>Amara Cole, email to author, March 3, 2025.</i></li>
 <li><b>Interviews.</b> Note the interviewee, interviewer, date and place. A conducted interview is cited in the text or a note unless you want it in the bibliography as an unpublished source.</li>
 <li><b>Diaries and manuscripts.</b> Identify the writer, the title or description, date, and the archive or collection where it is kept.</li>
 <li><b>Permission.</b> Get permission before quoting unpublished text at length.</li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="ch14-ai" open><summary><h3>Citing AI-generated content</h3></summary><div class="body">
+<div class="topic" id="ch14-ai"><h3>Citing AI-generated content</h3><div class="body">
 <div class="call nw"><b class="l"><span class="tag new">New in 18</span> 14.112</b>Do not list an AI tool as an author. Cite it in the text or a note, naming the tool, the developer, the date, and what you asked or generated. Keep it out of the bibliography unless your publisher asks otherwise.</div>
 <div class="call cf"><b class="l"><span class="tag chk">Check</span> How much of this is on the official list</b>The official list says only that 14.112 gives guidance on citing AI-generated content. The advice above (no AI author, note or text only, keep out of the bibliography) follows Chicago's earlier published guidance, so confirm it against 14.112. Related paragraphs: 3.38 (AI-generated images), 4.5 (AI and copyright), 4.51 and 4.76 (authors say whether and how AI was used).</div>
 <div class="tw"><table><tr><th>Element</th><th>Pattern</th></tr>
@@ -1066,27 +1069,27 @@ main{padding:22px 16px 90px 38px}
 <li>Verify every claim a model gives you against a primary source and cite that source.</li>
 <li>Do not claim a model's output as your own work; some publishers require a disclosure statement.</li></ul>
 <div class="call an"><b class="l">Analogy</b>An AI tool is a research assistant who has not read the primary sources and cannot be quoted as an authority. You can say "my assistant drafted this," but the footnote that matters points at the book the assistant should have read.</div>
-</div></details>
+</div></div>
 <div class="nav2" data-nav="ch14"></div>
 </section>
 
 <section class="chapter" id="concl" data-part="Close" data-title="Conclusion">
-<header><div class="no">Conclusion</div><h2>Using the Manual well</h2></header>
-<details class="topic" id="concl-use" open><summary><h3>Keep the system, not just the rules</h3></summary><div class="body">
+<header><h2>Using the Manual well</h2><div class="no">Conclusion</div></header>
+<div class="topic" id="concl-use"><h3>Keep the system, not just the rules</h3><div class="body">
 <ul>
 <li>Chicago is a system of choices. Where it gives options, choose, record the choice on a style sheet and apply it everywhere.</li>
 <li>Consistency matters more than any single rule. A reader forgives a style choice, not a different one on each page.</li>
 <li>Follow the publisher's or instructor's specifications first, the Manual second, and the dictionary for spelling.</li>
 <li>Style changes. Check the Chicago Manual of Style Online when a rule matters, because an edition can be updated between printings.</li></ul>
 <div class="call an"><b class="l">Analogy</b>The Manual is a road atlas. It cannot drive for you, but it tells you which roads are real so everyone in the car ends up at the same address.</div>
-</div></details>
+</div></div>
 <div class="nav2" data-nav="concl"></div>
 </section>
 
 <section class="chapter" id="glossary" data-part="Close" data-title="Glossary">
-<header><div class="no">Glossary</div><h2>Glossary</h2>
+<header><h2>Glossary</h2><div class="no">Glossary</div>
 <p>Terms used in this guide, A to Z, with the chapter to read for more.</p></header>
-<details class="topic" id="glossary-terms" open><summary><h3>Terms A to Z</h3></summary><div class="body">
+<div class="topic" id="glossary-terms"><h3>Terms A to Z</h3><div class="body">
 <dl class="gloss">
 <dt id="g-acronym">Acronym</dt><dd>An abbreviation pronounced as a word, such as NASA. See Chapter 10.</dd>
 <dt id="g-antecedent">Antecedent</dt><dd>The noun a pronoun refers back to. In <i>Each student brought their lunch</i>, the antecedent of <i>their</i> is <i>student</i>.</dd>
@@ -1128,14 +1131,14 @@ main{padding:22px 16px 90px 38px}
 <dt id="g-title-case">Title case</dt><dd>Capitalizing the main words of a title; called headline style before the 18th edition. See Chapter 8.</dd>
 <dt id="g-transliteration">Transliteration</dt><dd>Converting text letter by letter from one script to another. See Chapter 11.</dd>
 </dl>
-</div></details>
+</div></div>
 <div class="nav2" data-nav="glossary"></div>
 </section>
 
 <section class="chapter" id="app" data-part="Appendix" data-title="Checklist, reconciliation and sources">
-<header><div class="no">Appendix</div><h2>Checklist, reconciliation and sources</h2></header>
+<header><h2>Checklist, reconciliation and sources</h2><div class="no">Appendix</div></header>
 
-<details class="topic" id="app-checklist" open><summary><h3>Copyedit checklist</h3></summary><div class="body">
+<div class="topic" id="app-checklist"><h3>Copyedit checklist</h3><div class="body">
 <p>Work through these in order on any manuscript. Ticks are kept in this browser only.</p>
 <ol class="flow">
 <li><b>Open the style sheet</b>Record every decision as you go</li>
@@ -1153,7 +1156,7 @@ main{padding:22px 16px 90px 38px}
 <li><label><input type="checkbox" data-k="c"> Capital after a colon when a complete sentence follows (6.67)</label></li>
 <li><label><input type="checkbox" data-k="d"> Compound modifiers checked; <i>-ly</i> adverbs unhyphenated; people-name compounds with en dash</label></li>
 <li><label><input type="checkbox" data-k="e"> Title case in titles (prepositions of five or more letters capitalized)</label></li>
-<li><label><input type="checkbox" data-k="f"> <i>Black</i> and <i>Indigenous</i> capitalized as peoples; <i>white</i> lowercase unless a reason</label></li>
+<li><label><input type="checkbox" data-k="f"> <i>Black</i> and <i>Indigenous</i> capitalized as peoples; <i>White</i> treated one way throughout (it may be capitalized if the author or publisher prefers)</label></li>
 <li><label><input type="checkbox" data-k="g"> Numbers: zero through one hundred spelled out (or the chosen alternative); consistent in groups</label></li>
 <li><label><input type="checkbox" data-k="h"> Abbreviations introduced once; <i>a</i> or <i>an</i> follows the sound</label></li>
 <li><label><input type="checkbox" data-k="i"> Block quotations set off; ellipses and brackets correct</label></li>
@@ -1161,9 +1164,9 @@ main{padding:22px 16px 90px 38px}
 <li><label><input type="checkbox" data-k="k"> Permissions secured and logged</label></li>
 <li><label><input type="checkbox" data-k="l"> Citation system uniform; bibliography complete and alphabetized</label></li>
 <li><label><input type="checkbox" data-k="m"> AI-generated material cited in text or notes, not as an author</label></li></ul>
-</div></details>
+</div></div>
 
-<details class="topic" id="app-recon" open><summary><h3>Reconciliation notes</h3></summary><div class="body">
+<div class="topic" id="app-recon"><h3>Reconciliation notes</h3><div class="body">
 <p>Where the uploaded book, the official 18th-edition list and my earlier 13-section Doc differ, this page follows the official list. The earlier Doc remains available as a shorter, topic-ordered companion; this page replaces it as the main reference and keeps its checklist.</p>
 <div class="tw"><table><tr><th>Point</th><th>Book says</th><th>This guide follows</th></tr>
 <tr><td>Capital after a colon</td><td>Only when more than one sentence follows</td><td>Official 6.67: capital when a complete sentence follows</td></tr>
@@ -1181,15 +1184,15 @@ main{padding:22px 16px 90px 38px}
 <tr><td>Indexes</td><td>Not in the book's outline</td><td>The 18th edition has a Chapter 15 (Indexes), for example 15.66 prefers word-by-word alphabetization. Not covered in this guide yet</td></tr>
 <tr><td>Earlier Doc corrections</td><td>—</td><td><i>president-elect; vice president–elect</i> and page ranges <i>3–10, 71–72, 96–117, 103–4, 321–28, 1496–1500</i></td></tr></table></div>
 <div class="call cf"><b class="l"><span class="tag chk">Check</span> Independent book</b>The uploaded book states that it is not affiliated with or endorsed by the University of Chicago Press. Verify any rule you will rely on in the Manual itself or on the official site.</div>
-</div></details>
+</div></div>
 
-<details class="topic" id="app-sources" open><summary><h3>Sources</h3></summary><div class="body">
+<div class="topic" id="app-sources"><h3>Sources</h3><div class="body">
 <ul>
 <li>Elliot Spencer, <i>The Chicago Manual of Style 18th Edition 2025</i> (uploaded PDF). Chapter order and most salient points.</li>
 <li><a href="https://www.chicagomanualofstyle.org/help-tools/what-s-new.html" target="_blank" rel="noopener">What's New in the 18th Edition</a>, <i>The Chicago Manual of Style Online</i>. Authority for changes marked New in 18.</li>
 <li><a href="https://news.uchicago.edu/story/5-changes-you-need-know-new-chicago-manual-style" target="_blank" rel="noopener">5 changes you need to know in the new Chicago Manual of Style</a>, UChicago News.</li></ul>
 <p>Paragraph numbers are the official Manual's. Citation examples are invented.</p>
-</div></details>
+</div></div>
 <div class="nav2" data-nav="app"></div>
 </section>
 
@@ -1202,7 +1205,7 @@ main{padding:22px 16px 90px 38px}
 (function(){
 "use strict";
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var chapters=$$("section.chapter"),topics=$$("details.topic");
+var chapters=$$("section.chapter"),topics=$$(".topic");
 var toc=$("#toc"),q=$("#q"),count=$("#count");
 /* theme */
 var root=document.documentElement,thm=$("#thm");
@@ -1220,7 +1223,7 @@ chapters.forEach(function(ch){
   var g=document.createElement("div");g.className="grp";g.setAttribute("data-ch",ch.id);
   var a=document.createElement("a");a.className="ch";a.href="#"+ch.id;a.textContent=ch.getAttribute("data-title");g.appendChild(a);
   var subs=document.createElement("div");subs.className="subs";
-  $$("details.topic",ch).forEach(function(d){var s=document.createElement("a");s.href="#"+d.id;s.textContent=$("summary h3",d).textContent;s.setAttribute("data-t",d.id);subs.appendChild(s)});
+  $$(".topic",ch).forEach(function(d){var s=document.createElement("a");s.href="#"+d.id;s.textContent=$("h3",d).textContent;s.setAttribute("data-t",d.id);subs.appendChild(s)});
   g.appendChild(subs);toc.appendChild(g);
 });
 /* prev/next */
@@ -1231,45 +1234,48 @@ $$(".nav2").forEach(function(n){
   if(i<chapters.length-1){var nx=chapters[i+1];h+='<a href="#'+nx.id+'">'+nx.getAttribute("data-title")+' →</a>'}
   n.innerHTML=h;
 });
+/* scrollable tables are keyboard-reachable */
+function fixTables(){$$(".tw").forEach(function(t){var sc=t.scrollWidth>t.clientWidth+1;if(sc){var h=t.closest(".topic"),n=h?$("h3",h).textContent:"Table";t.setAttribute("tabindex","0");t.setAttribute("role","region");t.setAttribute("aria-label",n+": table, scrolls sideways")}else{t.removeAttribute("tabindex");t.removeAttribute("role");t.removeAttribute("aria-label")}})}
+window.addEventListener("resize",fixTables);
 /* one chapter at a time */
 var curCh=null,hero=$(".hero");
 function showCh(id){
   if(id===curCh)return false;curCh=id;
   chapters.forEach(function(c){c.classList.toggle("off",c.id!==id)});
   hero.classList.toggle("off",id!==chapters[0].id);
+  fixTables();
   return true;
 }
-showCh(chapters[0].id);
+showCh(chapters[0].id);fixTables();
 /* open target on hash */
 function go(hash,smooth){
   var id=decodeURIComponent((hash||"").replace("#",""));if(!id)return;
   var el=document.getElementById(id);if(!el)return;
   var own=el.closest("section.chapter");if(own&&showCh(own.id))smooth=false;
-  if(el.tagName==="DETAILS")el.open=true;
   el.scrollIntoView({behavior:smooth?"smooth":"instant",block:"start"});
+  if(id==="main")el.focus({preventScroll:true});
   setMenu(false);
 }
 toc.addEventListener("click",function(e){var a=e.target.closest("a");if(a){e.preventDefault();history.replaceState(null,"",a.getAttribute("href"));go(a.getAttribute("href"),true)}});
 document.addEventListener("click",function(e){var a=e.target.closest("a[href^='#']");if(a&&!toc.contains(a)){var id=a.getAttribute("href");if(id.length>1){e.preventDefault();history.replaceState(null,"",id);go(id,true)}}});
 window.addEventListener("hashchange",function(){go(location.hash,false)});
 if(location.hash)setTimeout(function(){go(location.hash,false)},60);
-/* topics are always open */
-topics.forEach(function(d){d.open=true;$("summary",d).addEventListener("click",function(e){e.preventDefault()})});
 /* menu */
 function setMenu(o){document.body.classList.toggle("open",o);var m=$("#menu");m.setAttribute("aria-expanded",o);m.textContent=o?"Close":"Chapters"}
-$("#menu").onclick=function(){setMenu(!document.body.classList.contains("open"))};
+$("#menu").onclick=function(){var o=!document.body.classList.contains("open");setMenu(o);if(o){var a=$("#toc a.ch.active")||$("#toc a.ch");a&&a.focus({preventScroll:true})}};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.body.classList.contains("open")){setMenu(false);$("#menu").focus()}});
 /* search */
 var text=topics.map(function(d){return d.textContent.toLowerCase()});
 function search(){
   var v=q.value.trim().toLowerCase(),shown=0;document.body.classList.toggle("searching",!!v);
-  if(!v){topics.forEach(function(d){d.style.display=""});chapters.forEach(function(c){c.style.display=""});$$(".toc a,.toc .part").forEach(function(a){a.classList.remove("hide")});$("#empty").style.display="none";count.textContent="";return}
+  if(!v){topics.forEach(function(d){d.style.display=""});chapters.forEach(function(c){c.style.display=""});$$(".toc a,.toc .part,.toc .grp").forEach(function(a){a.classList.remove("hide")});$("#empty").style.display="none";count.textContent="";return}
   var words=v.split(/\s+/);
   topics.forEach(function(d,i){
     var ok=words.every(function(w){return text[i].indexOf(w)>-1});
-    d.style.display=ok?"":"none";if(ok){d.open=true;shown++}
+    d.style.display=ok?"":"none";if(ok)shown++
     var l=$('.toc a[data-t="'+d.id+'"]');if(l)l.classList.toggle("hide",!ok);
   });
-  chapters.forEach(function(c){var any=$$("details.topic",c).some(function(d){return d.style.display!=="none"});c.style.display=any?"":"none"});
+  chapters.forEach(function(c){var any=$$(".topic",c).some(function(d){return d.style.display!=="none"});c.style.display=any?"":"none"});
   $$(".toc .grp").forEach(function(g){var c=document.getElementById(g.getAttribute("data-ch"));g.classList.toggle("hide",c.style.display==="none");if(c.style.display!=="none")g.classList.add("open")});
   count.textContent=shown+" topic"+(shown===1?"":"s")+" match";
   $("#empty").style.display=shown?"none":"block";
@@ -1286,9 +1292,9 @@ function spy(){
   bar.style.width=(max>0?sc/max*100:0)+"%";
   var cur=chapters.filter(function(c){return c.offsetParent!==null})[0]||chapters[0],curT=null,y=sc+120;
   chapters.forEach(function(c){if(c.offsetParent!==null&&c.offsetTop<=y)cur=c});
-  $$("details.topic",cur).forEach(function(d){if(d.offsetTop<=y&&d.style.display!=="none")curT=d});
-  grps.forEach(function(g){var on=g.getAttribute("data-ch")===cur.id;g.classList.toggle("open",on||(q.value.trim()!==""&&!g.classList.contains("hide")));$("a.ch",g).classList.toggle("active",on)});
-  $$(".subs a").forEach(function(a){a.classList.toggle("active",curT&&a.getAttribute("data-t")===curT.id)});
+  $$(".topic",cur).forEach(function(d){if(d.offsetTop<=y&&d.style.display!=="none")curT=d});
+  grps.forEach(function(g){var on=g.getAttribute("data-ch")===cur.id;g.classList.toggle("open",on||(q.value.trim()!==""&&!g.classList.contains("hide")));var ca=$("a.ch",g);ca.classList.toggle("active",on);if(on)ca.setAttribute("aria-current","page");else ca.removeAttribute("aria-current")});
+  $$(".subs a").forEach(function(a){var on=!!(curT&&a.getAttribute("data-t")===curT.id);a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")});
 }
 var tick=false;window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(function(){spy();tick=false})}},{passive:true});
 window.addEventListener("resize",spy);spy();
